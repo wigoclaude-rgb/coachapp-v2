@@ -141,6 +141,41 @@ e **precisam ser coladas no console do Firebase à mão** — o repositório nã
 
 ---
 
+## Diretrizes vigentes
+
+Decisões do responsável pelo projeto. Valem acima de qualquer trecho antigo deste
+documento que as contradiga. **Status: registradas; implementação ainda NÃO
+autorizada** — não codificar nada daqui sem pedido explícito.
+
+### Firebase Storage: desabilitado e nunca usado (17/12/2026)
+
+- **O fato.** O Storage nunca foi usado neste projeto e está desabilitado (o console
+  exige upgrade de plano). Toda tentativa de envio de arquivo sempre falhou em
+  produção. Os trechos que dizem "as novas fotos vão para o Storage" e a pendência
+  sobre publicar `storage.rules` descrevem um estado que nunca existiu.
+- **Sem upgrade.** Não fazer upgrade do Firebase nem trocar de plano sem necessidade
+  comprovada. Nenhuma função crítica depende do Storage; o único dano real era de
+  comunicação (o comprovante), e isso se resolve sem o serviço.
+- **A chave.** `VITE_STORAGE_ATIVO`, com padrão `false` quando ausente. Lida em UM
+  ponto de `src/lib/`. Habilitar o Storage um dia deve ser ligar a chave, não mudar
+  código. É conveniência de interface, não proteção.
+- **Chave desligada: ocultar o envio.** Foto de perfil, fotos de progresso (e a aba
+  quando estiver vazia), foto do check-in, imagem do exercício e o campo de
+  comprovante. O app não oferece o que o ambiente não entrega.
+- **Sem Base64 como alternativa.** Nenhuma dessas funções cai para base64 no banco.
+  Fotos que já estejam salvas continuam sendo exibidas: oculta-se o envio, não o que
+  já existe.
+- **Comprovante com a chave ligada.** Tentar o envio ANTES de registrar o pagamento;
+  se falhar, oferecer "tentar de novo" ou "informar sem comprovante". O aluno nunca é
+  obrigado a anexar. Motivo: depois de `em_analise` não há como anexar depois.
+- **Mensagens de falha de envio** na linguagem de quem usa. "Confira as regras do
+  Storage" é mensagem de desenvolvedor: fica só no console.
+- **Limite de tempo de envio (~20 s): NÃO implementar antes de validar a
+  compatibilidade com a versão atual do Firebase SDK** (`maxUploadRetryTime` e
+  `maxOperationRetryTime`, ou o equivalente). Era memória, não medição.
+- **Changelog.** O histórico de `src/lib/novidades.js` não se reescreve, inclusive a
+  entrada de setembro que menciona o comprovante.
+
 ## Regras de negócio que importam
 
 - **Pagamento é informado, não processado.** O PIX acontece fora do app. O aluno copia a
@@ -309,7 +344,8 @@ e **precisam ser coladas no console do Firebase à mão** — o repositório nã
   `PersonalHome.jsx`) para criar a conta sem deslogar o personal.
 - **CPF é a chave anti-duplicata**, não o e-mail. Aluno sem e-mail próprio recebe um
   e-mail interno e fica com `semRecuperacao: true`.
-- **Fotos:** as novas vão para o Storage; as antigas são base64 dentro do banco.
+- **Fotos:** *(desatualizado: o Storage nunca funcionou, ver "Diretrizes vigentes")*
+  as novas iam para o Storage; as antigas são base64 dentro do banco.
   `ehBase64()` em `src/lib/fotos.js` distingue as duas.
 
 ---
@@ -417,7 +453,8 @@ versão, cole no console, senão o fluxo de pagamento quebra:
 1. **Realtime Database → Regras** → `firebase-regras/database.rules.json`.
    Sem isso o aluno continua podendo se marcar como pago pelo DevTools; com a versão
    nova do app e a regra antiga, tudo funciona (a regra antiga é mais permissiva).
-2. **Storage → Regras** → `firebase-regras/storage.rules`, que ganhou o caminho
+2. **Storage → Regras** *(não se aplica enquanto o Storage estiver desabilitado;
+   ver "Diretrizes vigentes")* → `firebase-regras/storage.rules`, que ganhou o caminho
    `comprovantes/{alunoUid}`. Sem isso o envio do comprovante falha — e só ele: o
    código trata a falha e registra o pagamento mesmo assim.
 
