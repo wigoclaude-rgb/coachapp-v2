@@ -79,7 +79,7 @@ select.ui-entrada { cursor: pointer; }
 
 /* Número grande, para carga e repetições durante o treino. */
 .ui-numero {
-  font-family: var(--fonte-num); font-size: var(--fonte-28); font-weight: var(--peso-pesado);
+  font-family: var(--fonte-num); font-size: var(--fonte-28); font-weight: var(--peso-pesado); font-stretch: 82%;
   text-align: center; letter-spacing: -.02em; padding: var(--e-2);
   font-variant-numeric: tabular-nums;
 }
@@ -105,7 +105,7 @@ select.ui-entrada { cursor: pointer; }
   width: 40px; height: 40px; border-radius: 50%; overflow: hidden;
   background: var(--nivel-3); color: var(--tinta-2);
   font-family: var(--fonte-num); font-size: var(--fonte-14); font-weight: var(--peso-forte);
-  text-transform: uppercase;
+
 }
 .ui-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .ui-avatar-p { width: 28px; height: 28px; font-size: var(--fonte-12); }
@@ -320,7 +320,7 @@ select.ui-entrada { cursor: pointer; }
 .ui-bloco-topo { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e-3); }
 .ui-bloco-topo h2 {
   margin: 0; font-size: var(--fonte-13); font-weight: var(--peso-forte);
-  text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-3);
+   color: var(--tinta-3);
 }
 .ui-bloco-link {
   border: none; background: none; padding: 0; font: inherit;

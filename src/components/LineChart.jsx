@@ -16,15 +16,15 @@ export default function LineChart({ pontos, unidade = 'kg', altura = 180 }) {
 
   return (
     <svg viewBox={'0 0 ' + largura + ' ' + altura} style={{ width: '100%', height: 'auto' }}>
-      <line x1={padE} y1={y(min)} x2={largura - padD} y2={y(min)} stroke="#e2e1e4" />
-      <line x1={padE} y1={y(max)} x2={largura - padD} y2={y(max)} stroke="#e2e1e4" />
-      <text x={padE - 6} y={y(max) + 4} textAnchor="end" fontSize="11" fill="#8a8990">{max}{unidade}</text>
-      <text x={padE - 6} y={y(min) + 4} textAnchor="end" fontSize="11" fill="#8a8990">{min}{unidade}</text>
-      <path d={linha} fill="none" stroke="#610A13" strokeWidth="2.5" strokeLinecap="round" />
+      <line x1={padE} y1={y(min)} x2={largura - padD} y2={y(min)} style={{ stroke: 'var(--borda, #E6E1DA)' }} />
+      <line x1={padE} y1={y(max)} x2={largura - padD} y2={y(max)} style={{ stroke: 'var(--borda, #E6E1DA)' }} />
+      <text x={padE - 6} y={y(max) + 4} textAnchor="end" fontSize="11" style={{ fill: 'var(--texto-3, #736A62)' }}>{max}{unidade}</text>
+      <text x={padE - 6} y={y(min) + 4} textAnchor="end" fontSize="11" style={{ fill: 'var(--texto-3, #736A62)' }}>{min}{unidade}</text>
+      <path d={linha} fill="none" style={{ stroke: 'var(--primaria, #7A1628)' }} strokeWidth="2.5" strokeLinecap="round" />
       {valores.map((v, i) => (
         <g key={i}>
-          <circle cx={x(i)} cy={y(v)} r="4" fill="#610A13" />
-          <text x={x(i)} y={altura - 8} textAnchor="middle" fontSize="10" fill="#8a8990">
+          <circle cx={x(i)} cy={y(v)} r="4" style={{ fill: 'var(--primaria, #7A1628)' }} />
+          <text x={x(i)} y={altura - 8} textAnchor="middle" fontSize="10" style={{ fill: 'var(--texto-3, #736A62)' }}>
             {pontos[i].label}
           </text>
         </g>

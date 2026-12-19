@@ -25,54 +25,67 @@
      Vermelho escuro é a cor do CoachApp, mas é cara: usada em tudo, para de
      significar alguma coisa. Fica para a ação principal da tela e para o que
      é urgente de verdade. Todo o resto é neutro. */
-  --marca:            #7F1D1D;
-  --marca-forte:      #6D1B2A;
-  --marca-escura:     #5C1414;
-  --marca-fraca:      #FBF3F3;
-  --marca-linha:      #F0DCDC;
+  --marca:            #7A1628;
+  --marca-forte:      #5E0F1E;
+  --marca-escura:     #4A0C18;
+  --marca-fraca:      #F6EBED;
+  --marca-linha:      #E9CFD4;
   --marca-contraste:  #FFFFFF;
 
+  /* --- Identidade 2027 (docs/design/redesign-2027.md). As quatro cores do
+         produto, cada uma com um trabalho. `--marca` acima É o vinho. --- */
+  --ferro:        #1B1714;
+  --ferro-2:      #2A2420;
+  --ferro-linha:  #3A332D;
+  --ferro-texto:  #D9D0C4;
+  --ferro-fraco:  #9C9187;
+  --giz:          #F5F3EF;
+  --papel:        #FFFEFC;
+  --couro:        #E7DCCB;
+  --couro-fraco:  #F1EAE0;
+  --couro-escuro: #8A7660;
+
   /* --- Superfícies, do fundo para cima --- */
-  --base:       #FAFAFA;
-  --nivel-1:    #FFFFFF;
-  --nivel-2:    #F4F4F5;
-  --nivel-3:    #EBEBED;
-  --invertido:  #14161A;
+  --base:       #F5F3EF;
+  --nivel-1:    #FFFEFC;
+  --nivel-2:    #F1EAE0;
+  --nivel-3:    #E7DCCB;
+  --invertido:  #1B1714;
 
   /* --- Texto, do mais forte ao mais fraco --- */
-  --tinta:        #101828;
-  --tinta-2:      #475467;
-  --tinta-3:      #667085;
-  --tinta-fraca:  #98A2B3;
+  --tinta:        #1B1714;
+  --tinta-2:      #57504A;
+  --tinta-3:      #736A62;
+  --tinta-fraca:  #A39B93;
   --tinta-clara:  #FFFFFF;
 
   /* --- Linhas --- */
-  --linha:        #EAECF0;
-  --linha-forte:  #D0D5DD;
+  --linha:        #E6E1DA;
+  --linha-forte:  #D3CCC2;
 
   /* --- Significado. Nunca sozinhos: sempre com ícone ou texto, porque cor
          isolada não comunica para quem não distingue (item 60 do brief). --- */
-  --ok:         #15803D;
-  --ok-fundo:   #F0FDF4;
-  --ok-linha:   #BBF7D0;
+  --ok:         #2D6A4F;
+  --ok-fundo:   #EDF5F0;
+  --ok-linha:   #C7DFD1;
 
-  --atencao:        #B45309;
-  --atencao-fundo:  #FFFBEB;
-  --atencao-linha:  #FDE68A;
+  --atencao:        #8F5310;
+  --atencao-fundo:  #FBF3E4;
+  --atencao-linha:  #EBD3A8;
 
   --perigo:        #B42318;
-  --perigo-fundo:  #FEF3F2;
-  --perigo-linha:  #FECDCA;
+  --perigo-fundo:  #FCEEEC;
+  --perigo-linha:  #F3C9C3;
 
-  --aviso-info:        #175CD3;
-  --aviso-info-fundo:  #EFF8FF;
-  --aviso-info-linha:  #B2DDFF;
+  --aviso-info:        #2F5C8A;
+  --aviso-info-fundo:  #EDF2F7;
+  --aviso-info-linha:  #C9D7E6;
 
   /* --- Tipografia. Pixels inteiros: a escala antiga tinha 11.5 / 12.5 / 13.5
          e meio pixel não existe na tela — o navegador arredonda de um jeito
          em cada zoom, e o texto "dança" entre tamanhos. --- */
   --fonte-titulo: 'Archivo', system-ui, -apple-system, sans-serif;
-  --fonte-texto:  'Inter', system-ui, -apple-system, sans-serif;
+  --fonte-texto:  'Hanken Grotesk', system-ui, -apple-system, sans-serif;
   --fonte-num:    'Archivo', system-ui, sans-serif;
 
   --fonte-12: 12px;
@@ -115,10 +128,10 @@
 
   /* --- Profundidade. Sombra marca elevação real (o que flutua sobre a tela),
          não decora cartão parado. --- */
-  --sombra-1: 0 1px 2px rgba(16, 24, 40, .05);
-  --sombra-2: 0 4px 12px rgba(16, 24, 40, .08);
-  --sombra-3: 0 12px 32px rgba(16, 24, 40, .12);
-  --sombra-4: 0 24px 56px rgba(16, 24, 40, .18);
+  --sombra-1: 0 1px 2px rgba(27, 23, 20, .05);
+  --sombra-2: 0 4px 12px rgba(27, 23, 20, .08);
+  --sombra-3: 0 12px 32px rgba(27, 23, 20, .12);
+  --sombra-4: 0 24px 56px rgba(27, 23, 20, .18);
 
   /* --- Tempo. Separado de `--fonte-*` de propósito. --- */
   --dur-instante: 80ms;
