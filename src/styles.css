@@ -4066,3 +4066,5 @@ button.sp-dose-txt:disabled { cursor: default; }
   .subrota-topo .subrota-titulo { order: 3; flex-basis: 100%; font-size: var(--t-xl); }
   .subrota-topo > .btn-perigo-sutil { margin-left: auto; }
 }
+/* O exercício levado à vista não fica escondido atrás da barra do topo. */
+.tr-ex { scroll-margin-top: calc(var(--topbar-h) + 12px); }

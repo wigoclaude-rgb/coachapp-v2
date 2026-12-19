@@ -537,8 +537,15 @@ export default function AlunoHome({ user, perfil, onSair }) {
 
   /** Começa o treino selecionado. Só isto cria sessão — escolher não grava nada. */
   function comecarTreino() {
+    // Só cria a sessão. Chamava também `setExecutando(true)`, de um estado que
+    // deixou de existir em 536ba6e: o toque criava a sessão e em seguida
+    // estourava ReferenceError no console.
     garantirSessao()
-    setExecutando(true)
+    // E leva até o primeiro exercício: sem isso o toque não mudava nada visível
+    // (a lista já estava aberta, só que abaixo da dobra) e a pessoa tocava de novo.
+    requestAnimationFrame(() => {
+      document.querySelector('.tr-ex.aberto')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
   }
 
   function marcarSerie(ex, serie, pesoDigitado, cargaLinha, motivo = '', repsDigitadas) {
@@ -791,7 +798,6 @@ export default function AlunoHome({ user, perfil, onSair }) {
   async function concluirTreino() {
     await fecharSessao({ encerradaPor: 'aluno' })
     setEscolhaHoje(null)
-    setExecutando(false)
   }
 
   /*
