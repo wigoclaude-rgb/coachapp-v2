@@ -145,10 +145,12 @@
   --z-base:    1;
   --z-grudado: 10;
   --z-nav:     20;
-  --z-gaveta:  40;
-  --z-modal:   50;
-  --z-aviso:   60;
-  --z-treino:  70;
+  /* Acima da casca (lateral 100, barra inferior 90, folha "Mais" 150): uma
+     gaveta aberta por baixo da barra inferior tinha o botão de salvar coberto. */
+  --z-gaveta:  160;
+  --z-modal:   170;
+  --z-aviso:   180;
+  --z-treino:  190;
 
   /* --- Alvo de toque. 44px é o mínimo confortável no celular, e o treino
          acontece com a mão suada e o celular na bancada. --- */

@@ -3989,3 +3989,19 @@ button.sp-dose-txt:disabled { cursor: default; }
 
 /* No celular a pilha começa pelo que pede ação; a atividade é contexto. */
 @media (max-width: 1000px) { .pi-grade > :last-child { order: -1; } }
+
+/* ===========================================================================
+   FINANCEIRO (redesign 2027)
+   =========================================================================== */
+.fin-topo { display: flex; gap: 16px; align-items: stretch; margin-bottom: 24px; }
+.fin-topo .fin-numeros { flex: 1; margin-bottom: 0; }
+.fin-nova { align-self: flex-start; }
+.fin-ok { margin-bottom: 16px; }
+.ui-gaveta form .btn { margin-top: 8px; }
+@media (max-width: 1099px) {
+  .fin-topo { flex-direction: column-reverse; }
+  .fin-nova { align-self: flex-end; }
+}
+@media (max-width: 719px) {
+  .fin-nova { align-self: stretch; }
+}

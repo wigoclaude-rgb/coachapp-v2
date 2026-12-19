@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { ref, push, update, remove } from 'firebase/database'
 import { db } from '../../firebase'
 import { fmtData, fmtMoeda } from '../../lib/util'
@@ -6,6 +6,8 @@ import { notificar } from '../../lib/notify'
 import { selo, legenda, titulo as tituloCobranca, dataBR, EM_ANALISE } from '../../lib/cobrancas'
 import { aplicar, totais as somarTotais, filtroVazio } from '../../lib/filtroCobrancas'
 import FiltroCobrancas from '../../components/FiltroCobrancas.jsx'
+import Gaveta from '../../components/ui/Gaveta.jsx'
+import { IcMais } from '../../components/Icones.jsx'
 
 // [NOVO] calcula a data de vencimento da i-ésima cobrança conforme a frequência
 function proximaData(dataISO, freq, i) {
@@ -50,6 +52,10 @@ export default function Financeiro({ user, alunos, cobrancas }) {
   const [ocupado, setOcupado] = useState(null)       // id em processamento
   const [erro, setErro] = useState('')
   const [filtro, setFiltro] = useState(filtroVazio)
+  const [novaAberta, setNovaAberta] = useState(false)
+  // Estável de propósito: a Gaveta refaz o foco quando `aoFechar` muda, e uma
+  // função nova a cada render roubaria o foco do campo a cada tecla digitada.
+  const fecharNova = useCallback(() => setNovaAberta(false), [])
 
   const listaAlunos = Object.entries(alunos)
   const meusIds = new Set(Object.keys(alunos))
@@ -75,6 +81,7 @@ export default function Financeiro({ user, alunos, cobrancas }) {
       setMsg('Cobrança lançada para ' + nome + '.')
     }
     setValor(''); setVencimento(''); setRepetir('1')
+    setNovaAberta(false)
   }
 
   /*
@@ -151,53 +158,86 @@ export default function Financeiro({ user, alunos, cobrancas }) {
 
   const filtradas = useMemo(() => aplicar(todas, filtro), [todas, filtro])
   const resumo = useMemo(() => somarTotais(filtradas), [filtradas])
+  /* Números do topo: a carteira inteira, independentes do filtro da lista —
+     senão filtrar "Pagas" zeraria o "a receber" e o topo deixaria de ser um
+     painel para virar um eco da lista. "Recebido" é do mês corrente. */
+  const mesAtual = new Date().toISOString().slice(0, 7)
+  const geral = useMemo(() => somarTotais(todas), [todas])
+  const doMes = useMemo(() => somarTotais(todas.filter(c => String(c.vencimento || '').startsWith(mesAtual))), [todas, mesAtual])
 
   return (
     <>
-      <div className="card">
-        <h2>Lançar cobrança (a receber)</h2>
-        <form onSubmit={lancar}>
-          <label>Aluno</label>
-          <select value={alunoSel} onChange={e => setAlunoSel(e.target.value)} required>
-            <option value="">Selecione o aluno</option>
-            {listaAlunos.map(([uid, a]) => <option key={uid} value={uid}>{a.nome}</option>)}
-          </select>
-          <div className="linha-3">
-            <div>
-              <label>Valor (R$)</label>
-              <input type="number" step="0.01" min="1" value={valor} onChange={e => setValor(e.target.value)} required />
-            </div>
-            <div>
-              <label>Vencimento</label>
-              <input type="date" value={vencimento} onChange={e => setVencimento(e.target.value)} required />
-            </div>
-            <div>
-              <label>Frequência</label>
-              <select value={tipo} onChange={e => setTipo(e.target.value)}>
-                <option value="diario">Diário</option>
-                <option value="semanal">Semanal</option>
-                <option value="quinzenal">Quinzenal</option>
-                <option value="mensal">Mensal</option>
-                <option value="avulso">Avulso</option>
-              </select>
-            </div>
+      {/* O trabalho de todo dia é conferir: os números e os pagamentos para
+          validar vêm primeiro. Lançar cobrança é ocasional e foi para a gaveta —
+          antes o formulário ocupava a primeira tela inteira. */}
+      <div className="fin-topo">
+        <div className="stats-grid pi-numeros fin-numeros">
+          <div className="pi-num">
+            <span className="pi-valor pi-dinheiro">{fmtMoeda(geral.aReceber)}</span>
+            <span className="pi-rotulo">A receber</span>
           </div>
-          {/* [NOVO] campo repetir cobrança */}
-          <label>Repetir cobrança</label>
-          <select value={repetir} onChange={e => setRepetir(e.target.value)} disabled={tipo === 'avulso'}>
-            <option value="1">Não repetir (apenas 1)</option>
-            <option value="2">2 vezes</option>
-            <option value="3">3 vezes</option>
-            <option value="6">6 vezes</option>
-            <option value="12">12 vezes</option>
-          </select>
-          {tipo !== 'avulso' && Number(repetir) > 1 && (
-            <p className="muted">Serão criadas {repetir} cobranças, uma a cada {rotuloFreq(tipo)}, a partir do vencimento escolhido.</p>
-          )}
-          {msg && <div className="ok">{msg}</div>}
-          <button className="btn">Lançar cobrança</button>
-        </form>
+          <div className={'pi-num ' + (geral.vencido > 0 ? 'pi-alerta' : '')}>
+            <span className="pi-valor pi-dinheiro">{fmtMoeda(geral.vencido)}</span>
+            <span className="pi-rotulo">Vencido</span>
+          </div>
+          <div className="pi-num">
+            <span className="pi-valor pi-dinheiro">{fmtMoeda(geral.aguardando)}</span>
+            <span className="pi-rotulo">Aguardando sua validação</span>
+          </div>
+          <div className="pi-num">
+            <span className="pi-valor pi-dinheiro">{fmtMoeda(doMes.recebido)}</span>
+            <span className="pi-rotulo">Recebido este mês</span>
+          </div>
+        </div>
+        <button className="btn btn-auto fin-nova" onClick={() => { setNovaAberta(true); setMsg('') }}><IcMais /> Nova cobrança</button>
       </div>
+
+      {msg && <div className="ok fin-ok" role="status">{msg}</div>}
+
+      {novaAberta && (
+        <Gaveta titulo="Nova cobrança" aoFechar={fecharNova}>
+          <form onSubmit={lancar}>
+            <label>Aluno</label>
+            <select value={alunoSel} onChange={e => setAlunoSel(e.target.value)} required>
+              <option value="">Selecione o aluno</option>
+              {listaAlunos.map(([uid, a]) => <option key={uid} value={uid}>{a.nome}</option>)}
+            </select>
+            <div className="linha-3">
+              <div>
+                <label>Valor (R$)</label>
+                <input type="number" step="0.01" min="1" value={valor} onChange={e => setValor(e.target.value)} required />
+              </div>
+              <div>
+                <label>Vencimento</label>
+                <input type="date" value={vencimento} onChange={e => setVencimento(e.target.value)} required />
+              </div>
+              <div>
+                <label>Frequência</label>
+                <select value={tipo} onChange={e => setTipo(e.target.value)}>
+                  <option value="diario">Diário</option>
+                  <option value="semanal">Semanal</option>
+                  <option value="quinzenal">Quinzenal</option>
+                  <option value="mensal">Mensal</option>
+                  <option value="avulso">Avulso</option>
+                </select>
+              </div>
+            </div>
+            {/* [NOVO] campo repetir cobrança */}
+            <label>Repetir cobrança</label>
+            <select value={repetir} onChange={e => setRepetir(e.target.value)} disabled={tipo === 'avulso'}>
+              <option value="1">Não repetir (apenas 1)</option>
+              <option value="2">2 vezes</option>
+              <option value="3">3 vezes</option>
+              <option value="6">6 vezes</option>
+              <option value="12">12 vezes</option>
+            </select>
+            {tipo !== 'avulso' && Number(repetir) > 1 && (
+              <p className="muted">Serão criadas {repetir} cobranças, uma a cada {rotuloFreq(tipo)}, a partir do vencimento escolhido.</p>
+            )}
+            <button className="btn">Lançar cobrança</button>
+          </form>
+        </Gaveta>
+      )}
 
       {pendentesValidacao.length > 0 && (
         <div className="card destaque-card">
