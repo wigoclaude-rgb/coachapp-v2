@@ -89,3 +89,47 @@ nada duas vezes na tela, bloco vazio não aparece, campo nunca abaixo de 16 px,
 `previa/` sobe o app com o Firebase substituído por um dublê em memória
 (`npx vite --config previa/vite.config.js`, porta 5199). Os dados de
 `previa/dados.js` nunca chegam ao banco. Capturas em 1440, 820 e 390 px.
+
+## Auditoria de UI/UX (19/12/2026)
+
+Passada com as regras da skill **ui-ux-pro-max** (141 diretrizes de UX, em ordem
+de prioridade: acessibilidade, toque, desempenho, layout, tipografia). O sistema
+visual que ela gera sozinha para "app de personal trainer" é laranja e verde
+sobre fundo escuro — **não foi adotado**: a paleta ferro, couro e vinho foi
+decisão do responsável pelo projeto, e a própria skill diz que as sugestões
+dela não passam por cima disso. O que se usou foram as regras e o checklist.
+
+Medido por `previa/testes/auditoria-ux.mjs` em 20 telas, 390 e 1440 px:
+
+| Medida | Antes | Depois |
+|---|---|---|
+| Alvos de toque abaixo do mínimo | 183 | 3* |
+| Campos sem nome para leitor de tela | 2 telas | 0 |
+| Texto abaixo de 12 px | 65 | 0 |
+| Ícones decorativos lidos pelo leitor de tela | 374 | 0 |
+| Telas sem exatamente um `h1` | 6 | 0 |
+| Telas com rolagem lateral | 1 | 0 |
+
+\* As letras do ciclo (A/B/C): desenho de 36 px, área de toque de 44 px por
+`::after`, conferida com `elementFromPoint`.
+
+Decisões:
+
+- **44 px no celular, 24 px no computador.** No celular o critério é o polegar
+  no meio do treino; no computador, o mínimo do WCAG 2.5.8. A fonte nunca
+  encolhe para caber: cresce a área, ou o vão entre peças diminui (calendário).
+- **A bolinha da série tem 44 px de verdade.** Dentro da célula da tabela o
+  `::after` não recebe o toque (medido), e é o botão mais tocado do app.
+- **Ícone é `aria-hidden` por padrão** (`Icones.jsx`). Botão só de ícone leva
+  `aria-label`; a auditoria confere que nenhum ficou sem nome.
+- **Um `h1` por tela:** na casca é o título da barra do topo; "Olá, Ana" virou
+  `h2`. Na ficha e no editor, que não têm casca, o `h1` é o nome do aluno.
+- **"Pular para o conteúdo"** é o primeiro item do Tab: o menu tem até 11 itens.
+- **Aviso de suplemento:** enquanto está aberto, a página ganha 190 px embaixo
+  (`:has()`), para o último exercício poder sair de baixo dele.
+- **Login, cadastro, configurações e criar senha** ganharam rótulo ligado ao
+  campo e `autocomplete`, para o gerenciador de senhas funcionar.
+
+Pendente: os demais formulários (~30 campos em Financeiro, editor de treino,
+diário, templates, avaliação) ainda usam `<label>` solto antes do campo. O
+leitor de tela anuncia o campo sem nome. Corrigir é mecânico, tela por tela.
