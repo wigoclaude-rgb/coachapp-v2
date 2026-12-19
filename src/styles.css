@@ -4042,3 +4042,19 @@ button.sp-dose-txt:disabled { cursor: default; }
 .ad-dados { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 24px; margin: 14px 0 0; }
 .ad-dados dt { font-size: var(--t-sm); color: var(--texto-3); }
 .ad-dados dd { margin: 2px 0 0; font-size: var(--t-base); word-break: break-word; }
+
+/* Calendários do mês: no tamanho de um dia. Sem teto, a grade de 7 colunas
+   esticava até a largura do painel e cada dia virava um ladrilho de 150 px. */
+.ev-cal { max-width: 560px; }
+
+@media (max-width: 719px) {
+  /* Busca em linha própria: dividindo a linha com dois botões ela sobrava
+     com 30 px e mostrava "Bu" no lugar do texto de ajuda. */
+  .barra-filtros > .campo-busca { flex: 1 1 100%; }
+  /* Filtros em uma linha que rola de lado, em vez de três linhas de pílulas. */
+  .barra-filtros:has(> .filtro-chip) {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    margin-left: -16px; margin-right: -16px; padding: 0 16px 2px;
+  }
+  .barra-filtros > .filtro-chip { flex-shrink: 0; }
+}
