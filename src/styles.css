@@ -4058,3 +4058,11 @@ button.sp-dose-txt:disabled { cursor: default; }
   }
   .barra-filtros > .filtro-chip { flex-shrink: 0; }
 }
+
+/* Cabeçalho das sub-rotas (editor de treino): no celular o título desce para a
+   própria linha, em vez de espremer em três linhas entre "Voltar" e a ação. */
+.subrota-titulo { flex: 1; min-width: 0; }
+@media (max-width: 719px) {
+  .subrota-topo .subrota-titulo { order: 3; flex-basis: 100%; font-size: var(--t-xl); }
+  .subrota-topo > .btn-perigo-sutil { margin-left: auto; }
+}

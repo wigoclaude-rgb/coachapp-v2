@@ -188,8 +188,13 @@ export default function CriarTreino({ user }) {
   return (
     <div className="container">
       <div className="subrota-topo">
-        <button className="btn btn-sec btn-sm" onClick={() => navigate('/personal')}><IcVoltar /> Voltar</button>
-        <h2 style={{ flex: 1 }}>Treino de {nomeAluno || 'aluno'}</h2>
+        {/* Volta para onde veio (ficha do aluno, lista de alunos ou "Meu treino");
+            sem histórico, cai em Alunos. Antes sempre jogava no Início. */}
+        <button className="btn btn-sec btn-sm" onClick={() => {
+          if (window.history.state && window.history.state.idx > 0) navigate(-1)
+          else navigate('/personal?aba=alunos')
+        }}><IcVoltar /> Voltar</button>
+        <h2 className="subrota-titulo">Treino de {nomeAluno || 'aluno'}</h2>
         <button
           className="btn btn-perigo-sutil btn-sm"
           onClick={() => {
