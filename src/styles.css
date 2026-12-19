@@ -18,8 +18,8 @@
   --superficie-2: #F1EAE0;
   --texto: #1B1714;
   --texto-2: #57504A;
-  --texto-3: #736A62;
-  --texto-4: #A39B93;
+  --texto-3: #6B635B;
+  --texto-4: #756C64;
   --borda: #E6E1DA;
   --borda-forte: #D3CCC2;
 
@@ -40,7 +40,7 @@
 
   /* --- Aliases legados (compatibilidade) --- */
   --branco: #FFFEFC;
-  --secundaria: #A39B93;
+  --secundaria: #756C64;
   --fundo-2: #F1EAE0;
   --borda-2: #E6E1DA;
   --alerta: #B42318;
