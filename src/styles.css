@@ -4084,3 +4084,91 @@ button.sp-dose-txt:disabled { cursor: default; }
 .pular-link:focus, .pular-link:focus-visible { transform: none; outline: 2px solid var(--couro); outline-offset: 2px; }
 .conteudo:focus { outline: none; }
 
+/* Alvos de toque (skill ui-ux-pro-max §2 touch-target-size; WCAG 2.5.8).
+   Computador: nada abaixo de 24px. Celular: 44px, que é o que um polegar com
+   luva de academia acerta sem mirar. Onde o desenho precisa ser menor (bolinha
+   da série, letra do ciclo), a área de toque cresce por um ::after invisível e
+   o desenho fica do tamanho que estava. Fonte nunca encolhe por isso. */
+.tr-troca button { min-height: 32px; padding-block: 6px; }
+.remove-btn { min-width: 32px; min-height: 32px; }
+
+@media (max-width: 719px) {
+  .btn, .btn-sm, .filtro-chip, .acao-chip, .ev-filtro, .ev-chip, .sp-filtro,
+  .tab, .dia-tab, .autocomplete-item, .tr-repetir, .tr-video-btn, .tr-aviso,
+  .in-link, .tr-troca button, .ad-voltar,
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
+  select { min-height: 44px; }
+  .ts-input { min-height: 44px; }
+
+  .notif-sino, .btn-ajuda, .ev-nav, .sp-marcar { width: 44px; height: 44px; }
+  .cs-perfil { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+  .sf-x { top: 4px; right: 4px; width: 44px; height: 44px; }
+  .remove-btn { min-width: 44px; min-height: 44px; }
+
+  .ts-bolinha, .tr-passo { position: relative; }
+  .ts-bolinha { width: 34px; height: 34px; }
+  .ts-bolinha::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; }
+  .tr-ciclo { gap: 8px; }
+  .tr-passo { width: 36px; height: 36px; }
+  .tr-passo::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+}
+
+/* Texto mínimo de 12px (skill §6 readable-font-size). Selos, rótulos da barra
+   inferior, hora da mensagem e as legendas do gráfico de barras estavam entre
+   9 e 11,5px. Nos números, a fonte estreita (Archivo 78%) segura o 12px na
+   mesma largura de coluna. */
+.nav-badge, .cv-nao-lidas { font-size: 12px; }
+.msg-meta { font-size: 12px; }
+.ev-eixo { font-size: 12px; }
+.ev-barra-col { min-width: 30px; }
+.ev-barra-valor, .ev-barra-rot { font-size: 12px; font-family: 'Archivo', sans-serif; font-stretch: 78%; }
+.ev-barra-valor { height: 14px; line-height: 14px; }
+@media (max-width: 1099px) {
+  .nav-item .nav-badge { font-size: 12px; min-width: 18px; height: 18px; }
+}
+@media (max-width: 719px) {
+  .bi-rotulo { font-size: 12px; }
+  .bi-selo:not(.bi-selo-ponto) { font-size: 12px; min-width: 18px; height: 18px; }
+}
+
+/* As abas rolam de lado sangrando até a borda; o recuo negativo tem de ser o da
+   página onde estão. Na ficha (.container, 14px) passava 2px e a página inteira
+   ganhava rolagem lateral no celular. */
+@media (max-width: 719px) {
+  .container > .tabs { margin-left: -14px; margin-right: -14px; padding: 0 14px; }
+}
+
+/* O aviso de suplemento flutua sobre a tela e cobria o último exercício do
+   treino (skill §5 fixed-element-offset, §1 focus-not-obscured). Enquanto ele
+   está aberto, a página ganha espaço embaixo para rolar o conteúdo para fora
+   dele, e o foco do teclado para antes de entrar por baixo. */
+.conteudo:has(.sup-flutuante) { padding-bottom: 190px; }
+html:has(.sup-flutuante) { scroll-padding-bottom: 190px; }
+@media (max-width: 719px) {
+  .conteudo:has(.sup-flutuante) { padding-bottom: calc(190px + var(--barra-inferior)); }
+  html:has(.sup-flutuante) { scroll-padding-bottom: calc(190px + var(--barra-inferior)); }
+}
+
+/* O que a primeira passada da auditoria deixou abaixo de 44px no celular. */
+.pular-link { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 719px) {
+  .sp-menu-btn { width: 44px; height: 44px; }
+  .btn.btn-ghost { min-width: 44px; }
+  /* Calendário: os dias chegam a 44px trocando o vão de 5px por 2px; a cor do
+     dia já separa uma célula da outra. */
+  .ev-mes-dow, .ev-mes-grade { gap: 2px; }
+}
+@media (max-width: 719px) {
+  /* Medido com elementFromPoint: a 1ª versão dava 41–43px de toque real. */
+  .tr-ciclo { gap: 10px; }
+  .tr-passo::after { inset: -5px; }
+  .ts-bolinha::after { inset: -6px; }
+  .ev-mes-dow, .ev-mes-grade { gap: 1px; }
+}
+@media (max-width: 719px) {
+  /* Dentro da célula da tabela o ::after não recebe o toque (medido): a bolinha
+     cresce de verdade. É o botão mais tocado do app, pode ser o maior da linha. */
+  .ts-bolinha { width: 44px; height: 44px; }
+  .ts-bolinha svg { width: 18px; height: 18px; }
+  .ts-bolinha::after { content: none; }
+}
