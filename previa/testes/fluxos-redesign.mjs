@@ -94,6 +94,12 @@ console.log('\n== gravações')
   const ex = await p.evaluate(() => Object.values(window.__dados.execucoes.ALUNO1).sort((a, b) => b.ts - a.ts)[0])
   conferir(await p.evaluate(() => Object.keys(window.__dados.execucoes.ALUNO1).length) === n0 + 1, 'marcar série grava uma execução')
   conferir(ex.exercicio && ex.serie === 1 && ex.sessaoId && 'treinoIdx' in ex, 'execução no formato de sempre: ' + JSON.stringify(ex))
+  p.erros.length = 0
+  await p.goto(`${BASE}/aluno?aba=treino`); await p.waitForTimeout(700)
+  await p.getByRole('button', { name: /Começar treino/ }).first().click(); await p.waitForTimeout(600)
+  conferir(p.erros.length === 0, '"Começar treino" sem erro: ' + JSON.stringify(p.erros))
+  conferir(await p.evaluate(() => Object.values(window.__dados.sessoes.ALUNO1).some(s => s.status === 'em_andamento')), '"Começar treino" abre a sessão')
+  conferir(await p.locator('.tr-ex.aberto').evaluate(el => el.getBoundingClientRect().top < window.innerHeight / 2), '"Começar treino" leva ao primeiro exercício')
   await p.close()
 
   const q = await pagina(1440, 900)

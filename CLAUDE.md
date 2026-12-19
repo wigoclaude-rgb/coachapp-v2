@@ -9,7 +9,8 @@ que envia os push de suplementação. Ela existe porque com o app fechado nada n
 celular acorda no horário — ver `netlify/LEIA-ME.md`.
 
 Deploy: Netlify (`netlify.toml` já faz build e o redirect de SPA).
-Versão do app exibida ao usuário: **2.6.0** (ver `src/lib/novidades.js`).
+Versão do app exibida ao usuário: **2.7.0** (ver `src/lib/novidades.js`).
+Identidade visual e navegação: `docs/design/redesign-2027.md`.
 
 ---
 
@@ -24,7 +25,11 @@ npm run build    # gera dist/
 Precisa de um `.env` na raiz (não versionado) com as 7 chaves de `.env.example`.
 Sem ele o Firebase não conecta — `src/firebase.js` lê tudo de `import.meta.env`.
 
-Não há testes, linter nem typecheck configurados no projeto.
+Não há testes automatizados no build, nem linter ou typecheck. Para ver e testar
+telas sem Firebase: `npx vite --config previa/vite.config.js` (porta 5199) sobe o app
+com o banco simulado em memória (`previa/dados.js`, cinco alunos). Com ela no ar,
+`node previa/testes/fluxos-redesign.mjs` confere todas as abas nas três larguras e as
+gravações principais.
 
 ---
 
@@ -63,8 +68,11 @@ tela `CriarSenha` até ele definir a senha dele.
 /aluno/*                painel do aluno (abas por estado)
 ```
 
-**Atenção:** dentro de `/personal` e `/aluno` as abas são estado local (`useState`),
-não rotas. Trocar de aba não muda a URL nem entra no histórico do navegador.
+Dentro de `/personal` e `/aluno` as abas não são rotas, mas **moram na URL**
+(`?aba=treino`), por `src/components/useAbaNaUrl.js`: cada troca entra no histórico e
+o "voltar" do celular volta de aba (até o redesign 2027 era `useState` e o voltar
+fechava o app). Trocar de aba descarta os outros parâmetros, como o `sup` do link de
+notificação.
 
 ---
 
@@ -377,11 +385,11 @@ autorizada** — não codificar nada daqui sem pedido explícito.
 | `tours.js` / `novidades.js` | tutorial de primeiro acesso e changelog in-app |
 | `presenca.js` / `notify.js` / `util.js` | presença, notificações, formatação |
 
-**`src/components/`** — Layout (sidebar + topbar), Chat, TreinoDoDia, ExecucaoTreino,
+**`src/components/`** — Layout (lateral escura ≥1100 px, trilho de ícones no tablet, barra inferior + "Mais" no celular; itens com `barra`/`grupo`/`curto`), useAbaNaUrl, MarcaAuth (painel do login), Chat, TreinoDoDia, ExecucaoTreino,
 EditorExercicios, FormAvaliacao, Evolucao, Suplementacao (+ subpasta), Anexos, Tour,
 Novidades, Heatmap, LineChart, Icones.
 
-**`src/styles.css`** — 2751 linhas, CSS puro, sem framework. Todo o visual está aqui.
+**`src/styles.css`** — ~4070 linhas, CSS puro, sem framework. Os valores de cor e fonte espelham `src/estilos/tokens.css` (ferro `#1B1714`, giz `#F5F3EF`, couro `#E7DCCB`, vinho `#7A1628`; Hanken Grotesk no texto, Archivo estreito nos números). As seções "redesign 2027" ficam no fim do arquivo.
 
 ---
 

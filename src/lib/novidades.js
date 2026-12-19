@@ -13,6 +13,21 @@
 
 export const NOVIDADES = [
   {
+    versao: '2.7.0',
+    data: '19 de dezembro de 2026',
+    titulo: 'Um CoachApp novo por fora, o mesmo por dentro',
+    itens: [
+      { texto: 'Visual novo, do login às telas de treino. Nada mudou de lugar no que você já registrou: treinos, séries, pagamentos e avaliações continuam todos aí.' },
+      { texto: 'No celular, o menu agora fica embaixo, ao alcance do polegar. O que não coube está em "Mais".' },
+      { texto: 'O botão "voltar" do celular volta para a tela anterior do app, em vez de fechar tudo.' },
+      { para: 'aluno', texto: '"Começar treino" leva você direto ao primeiro exercício.' },
+      { para: 'aluno', texto: 'No computador, o treino fica em duas colunas: o resumo parado à esquerda e os exercícios ao lado.' },
+      { para: 'personal', texto: 'O Início mostra quem treinou e até onde foi, um treino por linha — não mais série por série. Toque no aluno para abrir a ficha.' },
+      { para: 'personal', texto: 'No Financeiro, os pagamentos para conferir vêm primeiro. Lançar cobrança fica no botão "Nova cobrança".' },
+      { para: 'personal', texto: 'Os botões "Ver" de "Precisa da sua atenção" voltaram a abrir a lista já filtrada.' }
+    ]
+  },
+  {
     versao: '2.6.0',
     data: '19 de outubro de 2026',
     titulo: 'Escolha o treino do dia e continue de onde parou',
