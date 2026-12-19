@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import useAbaNaUrl from '../../components/useAbaNaUrl.js'
 import { ref, onValue, push, set, update, remove, runTransaction } from 'firebase/database'
 import { observarConexao } from '../../lib/presenca'
 import { db } from '../../firebase'
@@ -99,8 +99,7 @@ export default function AlunoHome({ user, perfil, onSair }) {
     aluno cairia na tela de treino e teria que procurar a dose — que é
     exatamente o que o lembrete existe para evitar.
   */
-  const [params, setParams] = useSearchParams()
-  const [aba, setAba] = useState(() => ABAS_VALIDAS.has(params.get('aba')) ? params.get('aba') : 'inicio')
+  const [aba, setAba, params] = useAbaNaUrl(ABAS_VALIDAS)
   const supDestaque = params.get('sup') || null
   const [treinoBruto, setTreinoBruto] = useState(null)
   const [feitas, setFeitas] = useState({})
@@ -1046,8 +1045,7 @@ export default function AlunoHome({ user, perfil, onSair }) {
   const irPara = useCallback(a => {
     setAba(a)
     setRever(false)
-    if (params.has('sup') || params.has('aba')) setParams({}, { replace: true })
-  }, [params, setParams])
+  }, [setAba])
 
   /*
     Atalhos de teclado, só no desktop e só para NAVEGAR — nenhum registra dose,
@@ -1075,14 +1073,14 @@ export default function AlunoHome({ user, perfil, onSair }) {
   }, [irPara])
 
   const itens = [
-    { id: 'inicio', label: 'Início', icone: <IcInicio /> },
-    { id: 'treino', label: 'Treino', icone: <IcTreino /> },
-    { id: 'evolucao', label: 'Evolução', icone: <IcEvolucao /> },
+    { id: 'inicio', label: 'Início', icone: <IcInicio />, barra: true },
+    { id: 'treino', label: 'Treino', icone: <IcTreino />, barra: true },
+    { id: 'evolucao', label: 'Evolução', icone: <IcEvolucao />, barra: true },
     { id: 'diario', label: 'Check-in', icone: <IcCalendario /> },
-    { id: 'suplementos', label: 'Suplementação', icone: <IcSuplemento />, badge: supPendentes.length },
+    { id: 'suplementos', label: 'Suplementação', curto: 'Suplem.', icone: <IcSuplemento />, badge: supPendentes.length },
     { id: 'pagamentos', label: 'Pagamentos', icone: <IcPagamentos />, badge: fin.vencidas.length },
-    { id: 'chat', label: 'Chat', icone: <IcChat /> },
-    { id: 'config', label: 'Configurações', icone: <IcConfig /> }
+    { id: 'chat', label: 'Chat', icone: <IcChat />, barra: true },
+    { id: 'config', label: 'Configurações', curto: 'Ajustes', icone: <IcConfig />, grupo: 'Conta' }
   ]
 
 

@@ -66,7 +66,7 @@ export const TOUR_ALUNO_TREINO = [
     texto: 'Sua sequência de dias treinados e a próxima mensalidade. Toque na cobrança para ir direto aos pagamentos.'
   },
   {
-    alvo: '.sidebar-nav',
+    alvo: '.sidebar-nav, .barra-inferior',
     titulo: 'O resto do app',
     texto: 'Evolução tem seus gráficos e medidas. Check-in é seu espaço privado. Em Chat você fala com o personal, e em Configurações dá para desligar o cronômetro de descanso.'
   }
@@ -123,7 +123,7 @@ export const TOUR_PERSONAL_INICIO = [
     texto: 'Alunos ativos, quem treinou hoje e quanto tem a receber. Atualiza sozinho.'
   },
   {
-    alvo: '.sidebar-nav',
+    alvo: '.sidebar-nav, .barra-inferior',
     titulo: 'Suas telas',
     texto: 'Alunos é sua carteira. Templates são planos prontos para reaproveitar. Financeiro controla as mensalidades.'
   }

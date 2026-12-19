@@ -119,3 +119,8 @@ export const IcOlho = () => (
 export const IcEnviar = () => (
   <svg {...base}><path d="M21.5 2.5 11 13" /><path d="M21.5 2.5 15 21.5l-4-8.5-8.5-4z" /></svg>
 )
+/* Três pontos: o "Mais" da barra inferior. O "+" (IcMais) quer dizer "criar",
+   e usar o mesmo desenho para "outros destinos" confundiria as duas coisas. */
+export const IcPontos = () => (
+  <svg {...base}><circle cx="5" cy="12" r="1.3" /><circle cx="12" cy="12" r="1.3" /><circle cx="19" cy="12" r="1.3" /></svg>
+)

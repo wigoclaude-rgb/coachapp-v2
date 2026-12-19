@@ -17,6 +17,7 @@ import Config from '../Config.jsx'
 import MeusTemplates from './MeusTemplates.jsx'
 import Financeiro from './Financeiro.jsx'
 import Layout from '../../components/Layout.jsx'
+import useAbaNaUrl from '../../components/useAbaNaUrl.js'
 import Tour from '../../components/Tour.jsx'
 import Suplementacao from '../../components/Suplementacao.jsx'
 import Avaliacoes from './Avaliacoes.jsx'
@@ -97,9 +98,14 @@ const ORDENS_ALUNO = [
 
 const semAcento = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
+/* Abas que a URL pode pedir (`?aba=`). Fica fora do componente para o Set não
+   mudar a cada render — useAbaNaUrl depende dele. */
+const ABAS_PERSONAL = new Set(['inicio', 'alunos', 'financeiro', 'chat', 'templates', 'avaliacoes',
+  'meutreino', 'suplementos', 'plano', 'suporte', 'config'])
+
 export default function PersonalHome({ user, perfil, onSair }) {
   const [rever, setRever] = useState(false)
-  const [aba, setAba] = useState('inicio')
+  const [aba, setAba] = useAbaNaUrl(ABAS_PERSONAL)
   const [alunos, setAlunos] = useState({})
   const [execucoes, setExecucoes] = useState({})
   const [cobrancas, setCobrancas] = useState({})
@@ -493,20 +499,23 @@ export default function PersonalHome({ user, perfil, onSair }) {
   const contagemChat = useMemo(() => contarPorFiltro(conversas), [conversas])
   const naoLidasChat = useMemo(() => totalNaoLidas(conversas), [conversas])
 
+  /* Grupos por assunto (docs/design/redesign-2027.md): o trabalho do dia em
+     cima, sem cabeçalho; biblioteca, o que é do próprio personal, e a conta.
+     Antes eram 11 itens numa lista só, com "Meu treino" ao lado de "Financeiro". */
   const itens = [
-    { id: 'inicio', label: 'Início', icone: <IcInicio /> },
-    { id: 'alunos', label: 'Alunos', icone: <IcAlunos /> },
-    { id: 'financeiro', label: 'Financeiro', icone: <IcFinanceiro />, badge: paraValidar },
-    { id: 'chat', label: 'Chat', icone: <IcChat />,
+    { id: 'inicio', label: 'Início', icone: <IcInicio />, barra: true },
+    { id: 'alunos', label: 'Alunos', icone: <IcAlunos />, barra: true },
+    { id: 'chat', label: 'Chat', icone: <IcChat />, barra: true,
       badge: naoLidasChat.saturado ? naoLidasChat.total + '+' : naoLidasChat.total },
-    { id: 'templates', label: 'Templates', icone: <IcTemplates /> },
-    { id: 'avaliacoes', label: 'Avaliação física', icone: <IcEvolucao /> },
-    { id: 'meutreino', label: 'Meu treino', icone: <IcTreino /> },
-    { id: 'suplementos', label: 'Suplementação', icone: <IcSuplemento />, badge: supPendentes.length },
-    { id: 'plano', label: 'Meu plano', icone: <IcRaio /> },
+    { id: 'financeiro', label: 'Financeiro', curto: 'Finanças', icone: <IcFinanceiro />, badge: paraValidar, barra: true },
+    { id: 'templates', label: 'Templates', icone: <IcTemplates />, grupo: 'Biblioteca' },
+    { id: 'avaliacoes', label: 'Avaliação física', curto: 'Avaliação', icone: <IcEvolucao />, grupo: 'Biblioteca' },
+    { id: 'meutreino', label: 'Meu treino', icone: <IcTreino />, grupo: 'Você' },
+    { id: 'suplementos', label: 'Suplementação', curto: 'Suplem.', icone: <IcSuplemento />, badge: supPendentes.length, grupo: 'Você' },
+    { id: 'plano', label: 'Meu plano', icone: <IcRaio />, grupo: 'Conta' },
     // Some quando não há suporte configurado — melhor sem o item do que com um chat morto.
-    ...(suporteUid ? [{ id: 'suporte', label: 'Ajuda do app', icone: <IcAjuda /> }] : []),
-    { id: 'config', label: 'Configurações', icone: <IcConfig /> }
+    ...(suporteUid ? [{ id: 'suporte', label: 'Ajuda do app', curto: 'Ajuda', icone: <IcAjuda />, grupo: 'Conta' }] : []),
+    { id: 'config', label: 'Configurações', curto: 'Ajustes', icone: <IcConfig />, grupo: 'Conta' }
   ]
 
   const hojeData = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })

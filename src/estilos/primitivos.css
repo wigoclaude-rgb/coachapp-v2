@@ -266,7 +266,7 @@ select.ui-entrada { cursor: pointer; }
    Confirma que a ação aconteceu. Some sozinho; nunca exige um toque a mais. */
 .ui-avisos {
   position: fixed; z-index: var(--z-aviso); left: 0; right: 0;
-  bottom: calc(var(--seguro-base) + var(--e-4));
+  bottom: calc(var(--seguro-base) + var(--e-4) + var(--barra-inferior, 0px));
   display: flex; flex-direction: column; align-items: center; gap: var(--e-2);
   padding: 0 var(--e-4); pointer-events: none;
 }

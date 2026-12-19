@@ -25,8 +25,8 @@ export default function Tour({ passos, chave, user, perfil, onFim }) {
   const [pronto, setPronto] = useState(false)
   const balaoRef = useRef(null)
 
-  /* Passos cujo alvo realmente existe agora. */
-  const visiveis = passos.filter(p => !p.alvo || document.querySelector(p.alvo))
+  /* Passos cujo alvo realmente existe — e está visível — agora. */
+  const visiveis = passos.filter(p => !p.alvo || acharVisivel(p.alvo))
   const passo = visiveis[i]
   const ativo = !jaFez && !!passo
 
@@ -42,13 +42,13 @@ export default function Tour({ passos, chave, user, perfil, onFim }) {
 
     function medir() {
       if (!passo.alvo) { setCaixa(null); return }
-      const el = document.querySelector(passo.alvo)
+      const el = acharVisivel(passo.alvo)
       if (!el) { setCaixa(null); return }
       const r = el.getBoundingClientRect()
       setCaixa({ top: r.top, left: r.left, width: r.width, height: r.height })
     }
 
-    const el = passo.alvo && document.querySelector(passo.alvo)
+    const el = passo.alvo && acharVisivel(passo.alvo)
     el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 
     // Uma medida logo e outra depois da rolagem terminar.
@@ -127,4 +127,14 @@ export default function Tour({ passos, chave, user, perfil, onFim }) {
       </div>
     </div>
   )
+}
+
+/* O primeiro elemento do seletor que está de fato na tela. A casca tem o menu em
+   dois lugares (lateral no desktop, barra inferior no celular) e só um aparece;
+   `querySelector` puro pegaria a lateral escondida e o balão apontaria para o nada. */
+function acharVisivel(seletor) {
+  return [...document.querySelectorAll(seletor)].find(el => {
+    const r = el.getBoundingClientRect()
+    return r.width > 0 && r.height > 0
+  }) || null
 }
