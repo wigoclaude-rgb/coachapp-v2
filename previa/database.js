@@ -47,6 +47,7 @@ function escrever(caminho, valor) {
 }
 if (typeof window !== 'undefined') {
   window.__fila = fila
+  window.__dados = DADOS
   window.__voltarSinal = () => { window.__offline = false; fila.length = 0; avisar('') }
 }
 
