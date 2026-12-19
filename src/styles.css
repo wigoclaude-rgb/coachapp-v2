@@ -347,7 +347,7 @@ h3 { font-size: var(--t-base); font-weight: 600; }
    ============================================================ */
 .container { max-width: 900px; margin: 0 auto; padding: 24px 20px 80px; }
 .subrota-topo { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
-.subrota-topo h2 { font-size: var(--t-xl); font-weight: 700; }
+.subrota-topo h1, .subrota-topo h2 { font-size: var(--t-xl); font-weight: 700; }
 
 /* Header legado */
 .header { background: var(--superficie); border-bottom: 1px solid var(--borda); padding: 12px 0; position: sticky; top: 0; z-index: 50; }
@@ -367,7 +367,7 @@ h3 { font-size: var(--t-base); font-weight: 600; }
 .pagina-cabecalho .pc-sub { color: var(--texto-3); font-size: var(--t-md); margin-top: 2px; }
 
 .welcome { margin-bottom: 22px; }
-.welcome h1 { font-size: var(--t-2xl); font-weight: 700; }
+.welcome h1, .welcome h2 { font-size: var(--t-2xl); font-weight: 700; }
 .welcome .sub { color: var(--texto-3); font-size: var(--t-md); margin-top: 2px; }
 
 .section-title {
@@ -2114,7 +2114,7 @@ input, select, textarea, button, a { touch-action: manipulation; }
   .linha-4 { grid-template-columns: repeat(2, 1fr); }
   .linha-2, .linha-3 { grid-template-columns: 1fr; }
   .notif-painel { width: calc(100vw - 28px); right: -6px; }
-  .welcome h1, .pagina-cabecalho h1 { font-size: var(--t-xl); }
+  .welcome h1, .welcome h2, .pagina-cabecalho h1 { font-size: var(--t-xl); }
   .topbar-titulo h1 { font-size: var(--t-base); }
   .alunos-grid, .templates-grid { grid-template-columns: 1fr; }
   .exec-numeros { grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -4015,7 +4015,7 @@ button.sp-dose-txt:disabled { cursor: default; }
 .ad-avatar { width: 56px; height: 56px; border-radius: var(--raio-full); object-fit: cover; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
 .ad-avatar-fb { background: var(--couro); color: var(--ferro); font-family: 'Archivo'; font-stretch: 82%; font-weight: 800; font-size: 24px; }
 .ad-quem { min-width: 0; }
-.ad-quem h2 { font-size: 28px; font-weight: 800; font-stretch: 82%; line-height: 1.05; margin: 0 0 3px; }
+.ad-quem h1 { font-size: 28px; font-weight: 800; font-stretch: 82%; line-height: 1.05; margin: 0 0 3px; }
 .ad-codigo { color: var(--texto); font-weight: 600; letter-spacing: 0.04em; }
 .ad-acoes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .ad-acoes a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
@@ -4023,7 +4023,7 @@ button.sp-dose-txt:disabled { cursor: default; }
    grade de 7 colunas esticava até 1.100 px e cada dia virava um quadrado de 110. */
 .heat-grid { max-width: 460px; }
 @media (max-width: 719px) {
-  .ad-quem h2 { font-size: 24px; }
+  .ad-quem h1 { font-size: 24px; }
   .ad-acoes { width: 100%; }
   .ad-acoes > * { flex: 1 1 auto; }
 }
@@ -4068,3 +4068,19 @@ button.sp-dose-txt:disabled { cursor: default; }
 }
 /* O exercício levado à vista não fica escondido atrás da barra do topo. */
 .tr-ex { scroll-margin-top: calc(var(--topbar-h) + 12px); }
+
+/* ---------------------------------------------------------------------------
+   AUDITORIA UI/UX (dez/2026) — regras medidas por previa/testes/auditoria-ux.mjs.
+   Cada bloco diz qual regra atende; os números vêm da medição, não de gosto.
+   --------------------------------------------------------------------------- */
+
+/* Pular para o conteúdo: invisível até receber o foco do teclado. */
+.pular-link {
+  position: fixed; top: 8px; left: 8px; z-index: var(--z-aviso, 180);
+  padding: 10px 16px; border-radius: 10px;
+  background: var(--ferro); color: var(--giz); font-weight: 600; text-decoration: none;
+  transform: translateY(-160%); transition: transform .15s ease-out;
+}
+.pular-link:focus, .pular-link:focus-visible { transform: none; outline: 2px solid var(--couro); outline-offset: 2px; }
+.conteudo:focus { outline: none; }
+

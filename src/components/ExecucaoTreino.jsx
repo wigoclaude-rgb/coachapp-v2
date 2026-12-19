@@ -139,7 +139,7 @@ export default function ExecucaoTreino({ exercicios, feitas, nomeTreino, cargaAn
       {descanso && (
         <div className="descanso-overlay">
           <div className="descanso-anel">
-            <svg viewBox="0 0 200 200">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
               <circle className="trilha" cx="100" cy="100" r={RAIO} />
               <circle className="arco" cx="100" cy="100" r={RAIO} strokeDasharray={CIRC} strokeDashoffset={offset} />
             </svg>

@@ -80,20 +80,20 @@ export default function Config({ user, perfil }) {
       <div className="card">
         <h2>Meus dados</h2>
         <form onSubmit={salvarDados}>
-          <label>Nome</label>
-          <input value={nome} onChange={e => setNome(e.target.value)} required />
-          <label>Telefone</label>
-          <input value={telefone} onChange={e => setTelefone(e.target.value)} placeholder="(00) 00000-0000" />
+          <label htmlFor="cfg-nome">Nome</label>
+          <input id="cfg-nome" autoComplete="name" value={nome} onChange={e => setNome(e.target.value)} required />
+          <label htmlFor="cfg-tel">Telefone</label>
+          <input id="cfg-tel" type="tel" autoComplete="tel" value={telefone} onChange={e => setTelefone(e.target.value)} placeholder="(00) 00000-0000" />
           {ehPersonal && (
             <>
-              <label>Chave PIX (o aluno verá essa chave para pagar)</label>
-              <input value={chavePix} onChange={e => setChavePix(e.target.value)} placeholder="CPF, e-mail, telefone ou aleatória" />
+              <label htmlFor="cfg-pix">Chave PIX (o aluno verá essa chave para pagar)</label>
+              <input id="cfg-pix" value={chavePix} onChange={e => setChavePix(e.target.value)} placeholder="CPF, e-mail, telefone ou aleatória" />
             </>
           )}
           {!ehPersonal && (
             <>
-              <label>Objetivo</label>
-              <input value={objetivo} onChange={e => setObjetivo(e.target.value)} placeholder="Ex: hipertrofia, emagrecimento" />
+              <label htmlFor="cfg-objetivo">Objetivo</label>
+              <input id="cfg-objetivo" value={objetivo} onChange={e => setObjetivo(e.target.value)} placeholder="Ex: hipertrofia, emagrecimento" />
             </>
           )}
           {msg && <div className="ok">{msg}</div>}
@@ -127,8 +127,8 @@ export default function Config({ user, perfil }) {
         <h2>Trocar e-mail</h2>
         <p className="muted">E-mail atual: {perfil.email}</p>
         <form onSubmit={trocarEmail}>
-          <label>Novo e-mail</label>
-          <input type="email" value={novoEmail} onChange={e => setNovoEmail(e.target.value)} required />
+          <label htmlFor="cfg-email">Novo e-mail</label>
+          <input id="cfg-email" autoComplete="email" type="email" value={novoEmail} onChange={e => setNovoEmail(e.target.value)} required />
           <button className="btn btn-sec">Atualizar e-mail</button>
         </form>
       </div>
@@ -136,8 +136,8 @@ export default function Config({ user, perfil }) {
       <div className="card">
         <h2>Trocar senha</h2>
         <form onSubmit={trocarSenha}>
-          <label>Nova senha</label>
-          <input type="password" value={novaSenha} onChange={e => setNovaSenha(e.target.value)} required minLength={6} />
+          <label htmlFor="cfg-senha">Nova senha</label>
+          <input id="cfg-senha" autoComplete="new-password" type="password" value={novaSenha} onChange={e => setNovaSenha(e.target.value)} required minLength={6} />
           <button className="btn btn-sec">Atualizar senha</button>
         </form>
       </div>

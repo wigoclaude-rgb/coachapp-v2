@@ -40,12 +40,12 @@ export default function CadastroPersonal() {
         <h1>Conta de Personal</h1>
         <p className="sub">Crie sua conta para montar treinos e acompanhar alunos.</p>
         <form onSubmit={cadastrar}>
-          <label>Nome</label>
-          <input value={nome} onChange={e => setNome(e.target.value)} required />
-          <label>E-mail</label>
-          <input type="email" value={email} onChange={e => setEmail(e.target.value)} required />
-          <label>Senha</label>
-          <input type="password" value={senha} onChange={e => setSenha(e.target.value)} required minLength={6} />
+          <label htmlFor="cad-nome">Nome</label>
+          <input id="cad-nome" autoComplete="name" value={nome} onChange={e => setNome(e.target.value)} required />
+          <label htmlFor="cad-email">E-mail</label>
+          <input id="cad-email" autoComplete="email" type="email" value={email} onChange={e => setEmail(e.target.value)} required />
+          <label htmlFor="cad-senha">Senha</label>
+          <input id="cad-senha" autoComplete="new-password" type="password" value={senha} onChange={e => setSenha(e.target.value)} required minLength={6} />
           {erro && <div className="erro">{erro}</div>}
           <button className="btn" disabled={enviando}>{enviando ? 'Criando...' : 'Criar conta'}</button>
         </form>

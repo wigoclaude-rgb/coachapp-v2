@@ -53,6 +53,13 @@ export default function Layout({ user, perfil, onSair, itens, abaAtiva, onAba, r
 
   return (
     <div className="app-shell">
+      {/* Primeiro item do Tab: sem ele, quem navega por teclado atravessa o menu
+          inteiro (até 11 itens) em toda troca de aba antes de chegar ao conteúdo. */}
+      <a
+        href="#conteudo"
+        className="pular-link"
+        onClick={e => { e.preventDefault(); document.getElementById('conteudo')?.focus() }}
+      >Pular para o conteúdo</a>
       {/* ---------------------------------------------- lateral / trilho */}
       <aside className="sidebar" aria-label="Navegação principal">
         <div className="sidebar-brand">
@@ -119,7 +126,7 @@ export default function Layout({ user, perfil, onSair, itens, abaAtiva, onAba, r
           </div>
         </header>
 
-        <main className="conteudo" key={abaAtiva}>
+        <main className="conteudo" id="conteudo" tabIndex={-1} key={abaAtiva}>
           {children}
         </main>
       </div>

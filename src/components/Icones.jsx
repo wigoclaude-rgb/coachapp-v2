@@ -1,5 +1,9 @@
-/* Biblioteca de ícones SVG (stroke 1.6, cantos suaves). Herdam a cor via currentColor. */
+/* Biblioteca de ícones SVG (stroke 1.6, cantos suaves). Herdam a cor via currentColor.
+   aria-hidden porque o ícone nunca é a única informação: todo botão que só tem
+   ícone carrega aria-label. Sem isso o leitor de tela anunciava "imagem" antes de
+   cada item do menu. */
 const base = {
+  'aria-hidden': true, focusable: 'false',
   width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none',
   stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round'
 }

@@ -90,10 +90,10 @@ useEffect(() => {
 
         {modo === 'personal' && (
           <form onSubmit={entrarPersonal}>
-            <label>E-mail</label>
-            <input type="email" value={email} onChange={e => setEmail(e.target.value)} required />
-            <label>Senha</label>
-            <input type="password" value={senha} onChange={e => setSenha(e.target.value)} required />
+            <label htmlFor="login-email">E-mail</label>
+            <input id="login-email" type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="username" />
+            <label htmlFor="login-senha">Senha</label>
+            <input id="login-senha" type="password" value={senha} onChange={e => setSenha(e.target.value)} required autoComplete="current-password" />
             {erro && <div className="erro">{erro}</div>}
             <button className="btn" disabled={enviando}>{enviando ? 'Entrando...' : 'Entrar'}</button>
             <div className="link-row">
@@ -105,10 +105,10 @@ useEffect(() => {
 
         {modo === 'aluno' && (
           <form onSubmit={entrarAluno}>
-            <label>Código de acesso</label>
-            <input value={codigo} onChange={e => setCodigo(e.target.value)} placeholder="Ex: A7K2M9" required />
-            <label>Senha</label>
-            <input type="password" value={senha} onChange={e => setSenha(e.target.value)} required />
+            <label htmlFor="login-codigo">Código de acesso</label>
+            <input id="login-codigo" value={codigo} onChange={e => setCodigo(e.target.value)} placeholder="Ex: A7K2M9" required autoComplete="username" autoCapitalize="characters" spellCheck={false} />
+            <label htmlFor="login-senha-aluno">Senha</label>
+            <input id="login-senha-aluno" type="password" value={senha} onChange={e => setSenha(e.target.value)} required autoComplete="current-password" />
             {erro && <div className="erro">{erro}</div>}
             <button className="btn" disabled={enviando}>{enviando ? 'Entrando...' : 'Entrar'}</button>
             <div className="link-row">
@@ -120,8 +120,8 @@ useEffect(() => {
 
         {modo === 'recuperar' && (
           <form onSubmit={recuperar}>
-            <label>E-mail cadastrado</label>
-            <input type="email" value={email} onChange={e => setEmail(e.target.value)} required />
+            <label htmlFor="recuperar-email">E-mail cadastrado</label>
+            <input id="recuperar-email" type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" />
             {erro && <div className="erro">{erro}</div>}
             {ok && <div className="ok">{ok}</div>}
             <button className="btn" disabled={enviando}>{enviando ? 'Enviando...' : 'Enviar link de redefinição'}</button>

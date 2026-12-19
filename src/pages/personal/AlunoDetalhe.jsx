@@ -256,7 +256,7 @@ export default function AlunoDetalhe({ user }) {
               ? <img src={aluno.foto} className="ad-avatar" alt="" />
               : <span className="ad-avatar ad-avatar-fb" aria-hidden="true">{(aluno.nome || '?').charAt(0).toUpperCase()}</span>}
             <div className="ad-quem">
-              <h2>{aluno.nome}</h2>
+              <h1>{aluno.nome}</h1>
               <span className="muted">
                 {aluno.objetivo || 'Sem objetivo definido'}
                 {aluno.codigo && <> · Código <strong className="ad-codigo">{aluno.codigo}</strong></>}

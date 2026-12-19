@@ -194,7 +194,7 @@ export default function CriarTreino({ user }) {
           if (window.history.state && window.history.state.idx > 0) navigate(-1)
           else navigate('/personal?aba=alunos')
         }}><IcVoltar /> Voltar</button>
-        <h2 className="subrota-titulo">Treino de {nomeAluno || 'aluno'}</h2>
+        <h1 className="subrota-titulo">Treino de {nomeAluno || 'aluno'}</h1>
         <button
           className="btn btn-perigo-sutil btn-sm"
           onClick={() => {

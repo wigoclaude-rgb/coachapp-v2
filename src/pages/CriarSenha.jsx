@@ -50,15 +50,15 @@ export default function CriarSenha({ user, perfil }) {
         </p>
 
         <form onSubmit={salvar}>
-          <label>Nova senha</label>
-          <input
+          <label htmlFor="cs-senha">Nova senha</label>
+          <input id="cs-senha"
             type="password" value={senha} autoFocus autoComplete="new-password"
             onChange={e => setSenha(e.target.value)} required
           />
           {curta && <p className="mini">Faltam {6 - senha.length} caractere(s).</p>}
 
-          <label>Repita a senha</label>
-          <input
+          <label htmlFor="cs-confirma">Repita a senha</label>
+          <input id="cs-confirma"
             type="password" value={confirma} autoComplete="new-password"
             onChange={e => setConfirma(e.target.value)} required
           />

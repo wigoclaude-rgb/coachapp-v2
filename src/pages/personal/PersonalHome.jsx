@@ -598,7 +598,7 @@ export default function PersonalHome({ user, perfil, onSair }) {
               nenhum dizia qual importa. */}
           <div className="pi-topo">
             <div className="welcome">
-              <h1>Olá, {perfil?.nome?.split(' ')[0] || 'Personal'}</h1>
+              <h2>Olá, {perfil?.nome?.split(' ')[0] || 'Personal'}</h2>
               <p className="sub">{hojeData.charAt(0).toUpperCase() + hojeData.slice(1)}</p>
             </div>
             <div className="acoes-rapidas">
