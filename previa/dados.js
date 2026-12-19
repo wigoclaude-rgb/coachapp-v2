@@ -54,7 +54,7 @@ function historico(semanas, ritmo, ultimoHaDias = 1) {
   let n = 0, idx = 0
   for (let d = semanas * 7; d >= ultimoHaDias; d--) {
     if (acaso() > ritmo / 7) continue
-    const inicio = agora - d * DIA - (18 * 60 + Math.floor(acaso() * 120)) * MIN + DIA
+    const inicio = agora - d * DIA - (60 + Math.floor(acaso() * 120)) * MIN
     const treino = PLANO.lista[idx % PLANO.lista.length]
     const progresso = 1 + (semanas * 7 - d) / (semanas * 7) * 0.12
     const sid = 'S' + String(n).padStart(4, '0')
@@ -157,5 +157,8 @@ export const DADOS = {
   config: { suporteUid: '' }
 }
 
-export const PERFIL_ALUNO = DADOS.users.ALUNO1
-export const PERFIL_PERSONAL = DADOS.users.PERS1
+/* Tutoriais dados como vistos: a captura precisa mostrar a tela, não o balão.
+   Para ver um tutorial na prévia, use o "?" do topo (ele força a exibição). */
+const toursVistos = new Proxy({}, { get: () => true })
+export const PERFIL_ALUNO = { ...DADOS.users.ALUNO1, tours: toursVistos }
+export const PERFIL_PERSONAL = { ...DADOS.users.PERS1, tours: toursVistos }
