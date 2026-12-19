@@ -3937,3 +3937,55 @@ button.sp-dose-txt:disabled { cursor: default; }
      a série, marcar vence. O histórico continua na Evolução. */
   .tr-tabela .ts-antes-col, .tr-tabela .ts-antes { display: none; }
 }
+
+/* ===========================================================================
+   INÍCIO DO PERSONAL (redesign 2027)
+   =========================================================================== */
+.pi-topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 24px; }
+.pi-topo .welcome { margin-bottom: 0; }
+.pi-topo .acoes-rapidas { margin-bottom: 0; align-items: center; }
+
+/* A faixa de números: um painel, quatro células separadas por filete. */
+.pi-numeros {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-lg);
+  margin-bottom: 24px; overflow: hidden;
+}
+.pi-num {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 20px 22px; background: transparent; border: none; border-left: 1px solid var(--borda);
+  font-family: inherit; color: var(--texto); text-align: left; cursor: pointer;
+  transition: background var(--t-rapida);
+}
+.pi-num:first-child { border-left: none; }
+.pi-num:hover { background: var(--fundo); }
+.pi-valor {
+  font-family: 'Archivo'; font-stretch: 78%; font-weight: 800; font-size: 44px; line-height: 0.95;
+  letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
+}
+.pi-dinheiro { font-size: 34px; line-height: 1.1; }
+.pi-rotulo { font-size: var(--t-sm); color: var(--texto-3); font-weight: 500; }
+/* Pagamento esperando validação é dinheiro parado: o único número em vinho. */
+.pi-alerta .pi-valor { color: var(--primaria); }
+
+.at-link { text-decoration: none; color: inherit; border-radius: var(--raio-sm); margin: 0 -8px; padding-left: 8px; padding-right: 8px; transition: background var(--t-rapida); }
+.at-link:hover { background: var(--fundo); }
+.atividade-item .at-icone.at-ok { background: var(--sucesso-bg); color: var(--sucesso); }
+.at-dir { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; flex-shrink: 0; }
+.at-series { font-size: var(--t-md); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  .pi-numeros { grid-template-columns: repeat(2, 1fr); }
+  .pi-num:nth-child(3) { border-left: none; }
+  .pi-num:nth-child(n+3) { border-top: 1px solid var(--borda); }
+}
+@media (max-width: 719px) {
+  .pi-topo .acoes-rapidas { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 32px); margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+  .pi-topo .acoes-rapidas > * { flex-shrink: 0; }
+  .pi-num { padding: 16px; }
+  .pi-valor { font-size: 36px; }
+  .pi-dinheiro { font-size: 26px; }
+}
+
+/* No celular a pilha começa pelo que pede ação; a atividade é contexto. */
+@media (max-width: 1000px) { .pi-grade > :last-child { order: -1; } }

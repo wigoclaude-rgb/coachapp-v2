@@ -6,6 +6,7 @@ import { ref, onValue, set, push, update, remove, get, getDatabase, query, limit
 import { db, firebaseConfig } from '../../firebase'
 import { fmtData, fmtMoeda, fmtQuando, vencida } from '../../lib/util'
 import { diasQueContam } from '../../lib/sessoes'
+import { atividadeRecente, quandoCurto } from '../../lib/atividade'
 import { montar as montarConversas, filtrar as filtrarConversas, totalNaoLidas,
          contarPorFiltro, FILTROS as FILTROS_CHAT, LIMITE_MENSAGENS } from '../../lib/conversas'
 import { CAMPOS_FICHA, fichaParaAluno, fichaParaMedidas } from '../../lib/ficha'
@@ -294,14 +295,7 @@ export default function PersonalHome({ user, perfil, onSair }) {
     .sort((a, b) => a.proxVenc.localeCompare(b.proxVenc))
     .slice(0, 5)
 
-  const atividades = useMemo(() => {
-    const lista = []
-    Object.entries(execucoes).forEach(([uid, exs]) => {
-      if (!alunos[uid]) return
-      Object.values(exs || {}).forEach(e => lista.push({ ...e, aluno: alunos[uid].nome || 'Aluno' }))
-    })
-    return lista.sort((a, b) => b.ts - a.ts).slice(0, 12)
-  }, [execucoes, alunos])
+  const atividades = useMemo(() => atividadeRecente(execucoes, alunos, sessoes, 8), [execucoes, alunos, sessoes])
 
   /* ---------- CRM ---------- */
   const visiveis = useMemo(() => {
@@ -599,72 +593,76 @@ export default function PersonalHome({ user, perfil, onSair }) {
       {/* ===== INÍCIO ===== */}
       {aba === 'inicio' && (
         <>
-          <div className="welcome">
-            <h1>Olá, {perfil?.nome?.split(' ')[0] || 'Personal'}</h1>
-            <p className="sub" style={{ textTransform: 'capitalize' }}>{hojeData}</p>
-          </div>
-
-          <div className="acoes-rapidas">
-            <button className="acao-chip" onClick={abrirCadastro}><IcMais /> Cadastrar aluno</button>
-            <button className="acao-chip" onClick={() => setAba('alunos')}><IcHalter /> Criar treino</button>
-            <button className="acao-chip" onClick={() => setAba('financeiro')}><IcFinanceiro /> Registrar pagamento</button>
-            <button className="acao-chip" onClick={() => setAba('chat')}><IcChat /> Enviar mensagem</button>
-            <button className="acao-chip" onClick={() => setAba('templates')}><IcTemplates /> Criar template</button>
-          </div>
-
-          <div className="stats-grid">
-            <div className="stat-card">
-              <div className="stat-topo">
-                <span className="stat-num">{totalAlunos}</span>
-                <span className="stat-icone primaria"><IcAlunos /></span>
-              </div>
-              <span className="stat-label">Alunos na carteira</span>
+          {/* Cabeçalho: quem, quando, e a ação que mais gera trabalho novo. As
+              outras ações ficam quietas ao lado — antes eram cinco botões iguais e
+              nenhum dizia qual importa. */}
+          <div className="pi-topo">
+            <div className="welcome">
+              <h1>Olá, {perfil?.nome?.split(' ')[0] || 'Personal'}</h1>
+              <p className="sub">{hojeData.charAt(0).toUpperCase() + hojeData.slice(1)}</p>
             </div>
-            <div className="stat-card">
-              <div className="stat-topo">
-                <span className="stat-num">{treinaramHoje}</span>
-                <span className="stat-icone verde"><IcRaio /></span>
-              </div>
-              <span className="stat-label">Treinaram hoje</span>
-            </div>
-            <div className="stat-card">
-              <div className="stat-topo">
-                <span className="stat-num menor">{fmtMoeda(aReceberTotal)}</span>
-                <span className="stat-icone azul"><IcFinanceiro /></span>
-              </div>
-              <span className="stat-label">A receber</span>
-            </div>
-            <div className="stat-card">
-              <div className="stat-topo">
-                <span className="stat-num">{paraValidar}</span>
-                <span className="stat-icone amarelo"><IcRelogio /></span>
-              </div>
-              <span className="stat-label">Pagamentos para validar</span>
+            <div className="acoes-rapidas">
+              <button className="btn btn-sm btn-auto" onClick={abrirCadastro}><IcMais /> Cadastrar aluno</button>
+              <button className="acao-chip" onClick={() => setAba('alunos')}><IcHalter /> Criar treino</button>
+              <button className="acao-chip" onClick={() => setAba('financeiro')}><IcFinanceiro /> Registrar pagamento</button>
+              <button className="acao-chip" onClick={() => setAba('chat')}><IcChat /> Enviar mensagem</button>
+              <button className="acao-chip" onClick={() => setAba('templates')}><IcTemplates /> Criar template</button>
             </div>
           </div>
 
-          <div className="grid-dashboard">
+          {/* Os quatro números numa faixa só. O número é a informação — o ícone
+              colorido de cada cartão não dizia nada que o rótulo não dissesse.
+              Os que têm o que fazer levam para onde se faz. */}
+          <div className="stats-grid pi-numeros">
+            <button className="pi-num" onClick={() => setAba('alunos')}>
+              <span className="pi-valor">{totalAlunos}</span>
+              <span className="pi-rotulo">Alunos na carteira</span>
+            </button>
+            <button className="pi-num" onClick={() => { setAba('alunos'); setCriterios(['ativos']) }}>
+              <span className="pi-valor">{treinaramHoje}</span>
+              <span className="pi-rotulo">Treinaram hoje</span>
+            </button>
+            <button className="pi-num" onClick={() => setAba('financeiro')}>
+              <span className="pi-valor pi-dinheiro">{fmtMoeda(aReceberTotal)}</span>
+              <span className="pi-rotulo">A receber</span>
+            </button>
+            <button className={'pi-num ' + (paraValidar > 0 ? 'pi-alerta' : '')} onClick={() => setAba('financeiro')}>
+              <span className="pi-valor">{paraValidar}</span>
+              <span className="pi-rotulo">{paraValidar === 1 ? 'Pagamento para validar' : 'Pagamentos para validar'}</span>
+            </button>
+          </div>
+
+          <div className="grid-dashboard pi-grade">
             <div className="card">
               <div className="card-titulo">
                 <h2>Atividade recente</h2>
-                <span className="mini">Últimas séries dos seus alunos</span>
+                <span className="mini">Treinos mais recentes da carteira</span>
               </div>
               {atividades.length === 0 && (
                 <div className="vazio-estado">
                   <div className="ve-icone"><IcRaio /></div>
-                  <p className="muted">Nenhuma série registrada ainda.</p>
+                  <p className="muted">Quando um aluno marcar uma série, o treino dele aparece aqui.</p>
                 </div>
               )}
-              {atividades.map((e, i) => (
-                <div key={i} className="atividade-item">
-                  <span className="at-icone"><IcCheck /></span>
-                  <div className="at-txt">
-                    <div className="at-titulo">{e.aluno}</div>
-                    <div className="at-sub">{e.exercicio} · série {e.serie}{e.peso ? ` · ${e.peso} kg` : ''}</div>
-                  </div>
-                  <span className="at-hora">{fmtData(e.ts)}</span>
-                </div>
-              ))}
+              {atividades.map(g => {
+                const completo = g.status === 'concluida' || (g.total > 0 && g.series >= g.total)
+                const minutos = Math.round((g.fim - g.inicio) / 60000)
+                return (
+                  <Link key={g.chave} to={'/personal-aluno/' + g.uid} className="atividade-item at-link">
+                    <span className={'at-icone ' + (completo ? 'at-ok' : '')}><IcCheck /></span>
+                    <div className="at-txt">
+                      <div className="at-titulo">{g.aluno}</div>
+                      <div className="at-sub">
+                        {g.treino || g.exercicios.slice(0, 2).join(', ') + (g.exercicios.length > 2 ? ` e mais ${g.exercicios.length - 2}` : '')}
+                      </div>
+                    </div>
+                    <div className="at-dir">
+                      <span className="at-series">{g.total ? `${g.series} de ${g.total}` : g.series} {g.series === 1 && !g.total ? 'série' : 'séries'}</span>
+                      <span className="at-hora">{quandoCurto(g.fim)}{minutos >= 5 ? ` · ${minutos} min` : ''}</span>
+                    </div>
+                  </Link>
+                )
+              })}
             </div>
 
             <div>
@@ -682,7 +680,7 @@ export default function PersonalHome({ user, perfil, onSair }) {
                       <div className="at-titulo">{semPlano.length} sem plano de treino</div>
                       <div className="at-sub">{semPlano.slice(0, 3).map(f => f.nome).join(', ')}</div>
                     </div>
-                    <button className="btn btn-ghost btn-sm" onClick={() => { setAba('alunos'); setFiltro('sem_plano') }}>Ver</button>
+                    <button className="btn btn-ghost btn-sm" onClick={() => { setAba('alunos'); setCriterios(['sem_plano']) }}>Ver</button>
                   </div>
                 )}
 
@@ -693,7 +691,7 @@ export default function PersonalHome({ user, perfil, onSair }) {
                       <div className="at-titulo">{inadimplentes.length} em atraso</div>
                       <div className="at-sub">{inadimplentes.slice(0, 3).map(f => f.nome).join(', ')}</div>
                     </div>
-                    <button className="btn btn-ghost btn-sm" onClick={() => { setAba('alunos'); setFiltro('atraso') }}>Ver</button>
+                    <button className="btn btn-ghost btn-sm" onClick={() => { setAba('alunos'); setCriterios(['atraso']) }}>Ver</button>
                   </div>
                 )}
 
@@ -704,7 +702,7 @@ export default function PersonalHome({ user, perfil, onSair }) {
                       <div className="at-titulo">{parados.length} sem treinar há mais de 7 dias</div>
                       <div className="at-sub">{parados.slice(0, 3).map(f => f.nome).join(', ')}</div>
                     </div>
-                    <button className="btn btn-ghost btn-sm" onClick={() => { setAba('alunos'); setFiltro('inativos') }}>Ver</button>
+                    <button className="btn btn-ghost btn-sm" onClick={() => { setAba('alunos'); setCriterios(['inativos']) }}>Ver</button>
                   </div>
                 )}
               </div>
