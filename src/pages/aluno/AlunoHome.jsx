@@ -1321,7 +1321,12 @@ export default function AlunoHome({ user, perfil, onSair }) {
               )}
 
               {!bloqueado && plano && (
-                <>
+                <div className="tr-layout">
+                  {/* No desktop, o resumo (o que fazer, quanto falta) fica parado à
+                      esquerda e os exercícios rolam à direita — a tabela de séries
+                      esticada por 1.100 px deixava a carga longe do exercício. No
+                      celular as duas colunas viram uma pilha, na mesma ordem. */}
+                  <div className="tr-lado">
                   <section className="tr-hero">
                     <div className="tr-cab">
                       <span className="tr-data">{dataPorExtenso()}</span>
@@ -1510,7 +1515,9 @@ export default function AlunoHome({ user, perfil, onSair }) {
                       )}
                     </div>
                   )}
+                  </div>
 
+                  <div className="tr-principal">
                   <div className="section-title">
                     Exercícios de hoje
                     <span className="st-dica">Toque para marcar as séries</span>
@@ -1843,7 +1850,8 @@ export default function AlunoHome({ user, perfil, onSair }) {
                   <p className="mini" style={{ marginTop: 12 }}>
                     Plano {plano.nome} · atualizado em {plano.atualizadoEm ? fmtData(plano.atualizadoEm) : '—'}
                   </p>
-            </>
+                  </div>
+            </div>
           )}
         </>
       )}

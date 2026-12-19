@@ -4005,3 +4005,14 @@ button.sp-dose-txt:disabled { cursor: default; }
 @media (max-width: 719px) {
   .fin-nova { align-self: stretch; }
 }
+
+/* ===========================================================================
+   TREINO DO ALUNO — duas colunas no desktop (redesign 2027)
+   =========================================================================== */
+@media (min-width: 1100px) {
+  .tr-layout { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .tr-lado { position: sticky; top: calc(var(--topbar-h) + 24px); }
+  .tr-lado .tr-avisos { margin-bottom: 0; }
+  .tr-principal { max-width: 760px; }
+  .tr-principal .section-title { margin-top: 0; }
+}
