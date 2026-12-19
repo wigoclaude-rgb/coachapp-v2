@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import MarcaAuth from '../components/MarcaAuth.jsx'
 import { Link, useNavigate } from 'react-router-dom'
 import { signInWithEmailAndPassword, sendPasswordResetEmail } from 'firebase/auth'
 import { ref, get } from 'firebase/database'
@@ -74,10 +75,11 @@ useEffect(() => {
   }
 
   return (
-    <div className="auth-wrap">
+    <div className="auth-wrap auth-com-marca">
+      <MarcaAuth />
       <div className="auth-card">
-        <h1>COACHAPP</h1>
-        <p className="sub">Treinos entre personal e aluno, em um só lugar.</p>
+        <h1>{modo === 'recuperar' ? 'Recuperar acesso' : 'Entrar'}</h1>
+        <p className="sub">{modo === 'recuperar' ? 'Enviamos um link para o e-mail cadastrado.' : 'Escolha como você usa o CoachApp.'}</p>
 
         {modo !== 'recuperar' && !travadoEmAluno && (
           <div className="tabs" style={{ marginBottom: 6 }}>

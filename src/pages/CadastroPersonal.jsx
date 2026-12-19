@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import MarcaAuth from '../components/MarcaAuth.jsx'
 import { Link, useNavigate } from 'react-router-dom'
 import { createUserWithEmailAndPassword } from 'firebase/auth'
 import { ref, set } from 'firebase/database'
@@ -33,7 +34,8 @@ export default function CadastroPersonal() {
   }
 
   return (
-    <div className="auth-wrap">
+    <div className="auth-wrap auth-com-marca">
+      <MarcaAuth />
       <div className="auth-card">
         <h1>Conta de Personal</h1>
         <p className="sub">Crie sua conta para montar treinos e acompanhar alunos.</p>
