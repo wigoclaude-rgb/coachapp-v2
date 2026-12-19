@@ -1,7 +1,6 @@
-import { useState } from 'react'
 import {
   IcCheck, IcHalter, IcSeta, IcSuplemento, IcCalendario, IcChat,
-  IcPagamentos, IcEvolucao, IcTreino, IcSino, IcMais
+  IcPagamentos, IcEvolucao, IcTreino, IcSino
 } from '../Icones.jsx'
 
 /*
@@ -24,10 +23,6 @@ const ICONES = {
   treino: <IcTreino />, suplemento: <IcSuplemento />, checkin: <IcCalendario />,
   chat: <IcChat />, pagamento: <IcPagamentos />
 }
-const ICONES_ACAO = {
-  treino: <IcTreino />, suplementos: <IcSuplemento />, diario: <IcCalendario />,
-  chat: <IcChat />, pagamentos: <IcPagamentos />, evolucao: <IcEvolucao />
-}
 
 /* Anel de progresso em SVG. Sem biblioteca: é um círculo com dash offset. */
 function Anel({ pct }) {
@@ -46,13 +41,11 @@ function Anel({ pct }) {
 }
 
 export default function Inicio({ painel, resumo, proximo, atualizacoes = [], onIr, carregando, erro }) {
-  const [verMais, setVerMais] = useState(false)
-
   if (carregando) {
     return <div className="in"><div className="in-esqueleto" /><div className="in-esqueleto curto" /></div>
   }
 
-  const { saudacao, foco, pendencias, acoes, tudoEmDia } = painel
+  const { saudacao, foco, pendencias, tudoEmDia } = painel
   const freq = resumo?.frequencia
   const freqPct = freq?.tipo === 'pct' && freq.valor !== null ? freq.valor : null
 
@@ -105,30 +98,11 @@ export default function Inicio({ painel, resumo, proximo, atualizacoes = [], onI
             )}
           </section>
 
-          {/* ---------- ações rápidas ---------- */}
-          <section className="in-secao">
-            <h4>Ações rápidas</h4>
-            <div className="in-acoes">
-              {acoes.grade.map(a => (
-                <button
-                  key={a.id}
-                  className={'in-acao' + (a.destaque ? ' destaque' : '')}
-                  onClick={() => onIr(a.aba)}
-                >
-                  <span className="in-acao-icone">{ICONES_ACAO[a.aba] || <IcTreino />}</span>
-                  <strong>{a.rotulo}</strong>
-                  <span>{a.sub}</span>
-                </button>
-              ))}
-              {acoes.resto.length > 0 && (
-                <button className="in-acao" onClick={() => setVerMais(true)}>
-                  <span className="in-acao-icone"><IcMais /></span>
-                  <strong>Ver mais</strong>
-                  <span>Outras telas</span>
-                </button>
-              )}
-            </div>
-          </section>
+          {/* A grade de "Ações rápidas" saiu no redesign 2027: com a navegação
+              sempre à vista (lateral ou barra inferior), cada atalho repetia um
+              destino a um toque de distância — e o primeiro repetia o próprio
+              botão do foco, o que a regra "nada aparece duas vezes" proíbe. O que
+              precisa de ação continua aqui, nas pendências. */}
 
           {/* ---------- pendências: linhas, não cards ---------- */}
           {pendencias.length > 0 && (
@@ -222,28 +196,6 @@ export default function Inicio({ painel, resumo, proximo, atualizacoes = [], onI
         </aside>
       </div>
 
-      {/* ---------- "Ver mais" ---------- */}
-      {verMais && (
-        <div className="fd-fundo" onClick={() => setVerMais(false)}>
-          <div className="fd" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true">
-            <h2>Ir para</h2>
-            <ul className="fd-lista">
-              {acoes.resto.map(a => (
-                <li key={a.id}>
-                  <button className="fd-item" onClick={() => { setVerMais(false); onIr(a.aba) }}>
-                    <span className="fd-item-selo">{ICONES_ACAO[a.aba] || <IcTreino />}</span>
-                    <span className="fd-item-txt"><strong>{a.rotulo}</strong></span>
-                    <span className="fd-item-acao"><IcSeta /></span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <div className="fd-rodape">
-              <button className="btn btn-sec btn-sm" onClick={() => setVerMais(false)}>Fechar</button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   )
 }

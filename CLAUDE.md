@@ -203,8 +203,9 @@ autorizada** — não codificar nada daqui sem pedido explícito.
   carga é `evolucaoDeCarga`: média do ganho percentual POR EXERCÍCIO desde a primeira
   vez — somar kg misturaria agachamento com rosca e o número diria mais sobre quais
   exercícios a pessoa faz do que sobre a evolução dela. Sem base, o bloco não aparece.
-- **O cartão do topo usa gradiente e textura, não foto.** Não há banco de imagens no
-  projeto, e um `<img>` externo quebraria offline e no primeiro carregamento.
+- **O cartão do topo é ferro liso, não foto** (era gradiente com textura até o
+  redesign 2027). Não há banco de imagens no projeto, e um `<img>` externo quebraria
+  offline e no primeiro carregamento. O estado do dia é um filete colorido à esquerda.
 - **A Home tem UM foco por vez.** `src/lib/painel.js` decide qual é, e a tela só
   desenha. Inadimplência vence o treino: com a mensalidade vencida o treino está
   bloqueado, e oferecer "Começar treino" para quem vai bater numa parede é pior do
