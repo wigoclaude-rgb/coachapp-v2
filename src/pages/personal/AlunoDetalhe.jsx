@@ -15,7 +15,7 @@ const PERGUNTAS_FB = [
   { id: 'completou', curto: 'Completou as reps', alerta: 'nao' }
 ]
 import { CAMPOS_MEDIDAS, rotuloMedida } from '../../lib/medidas'
-import { IcEvolucao, IcOlho, IcMais, IcEditar, IcLixeira } from '../../components/Icones.jsx'
+import { IcEvolucao, IcOlho, IcMais, IcEditar, IcLixeira, IcVoltar } from '../../components/Icones.jsx'
 import FormAvaliacao from '../../components/FormAvaliacao.jsx'
 import AvaliacaoDetalhe from '../../components/AvaliacaoDetalhe.jsx'
 import EvolucaoCorporal from '../../components/EvolucaoCorporal.jsx'
@@ -227,6 +227,14 @@ export default function AlunoDetalhe({ user }) {
     }
   }
 
+  /* Volta para a tela de onde veio — a aba de origem está na URL dela (Alunos,
+     ou o Início pela atividade recente). Sem histórico (link aberto direto),
+     cai na lista de alunos, e não no Início como antes. */
+  function voltar() {
+    if (window.history.state && window.history.state.idx > 0) navigate(-1)
+    else navigate('/personal?aba=alunos')
+  }
+
   return (
     <div className="container">
       {verComoAluno && (
@@ -237,34 +245,39 @@ export default function AlunoDetalhe({ user }) {
         />
       )}
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          {aluno.foto ? <img src={aluno.foto} className="foto-perfil" alt="" /> : null}
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-  <h2 style={{ fontSize: 22, margin: 0 }}>{aluno.nome}</h2>
-  <button
-    className="btn btn-sec btn-sm"
-    onClick={() => setVerComoAluno(true)}
-    title="Ver a tela de treino como o aluno vê"
-  >
-    <IcOlho /> Ver como o aluno
-  </button>
-  <button
-    className="btn btn-sec btn-sm"
-    onClick={deletarAluno}
-  >
-    Deletar
-  </button>
-</div>
-            <span className="muted">{aluno.objetivo || 'Sem objetivo definido'}</span>
+      {/* Cabeçalho da ficha (redesign 2027). "Deletar" saiu de perto do nome —
+          era o segundo botão ao lado dele, a um escorregão de "Ver como o aluno" —
+          e foi para o fim da fila de ações, com o visual de ação destrutiva. */}
+      <header className="ad-topo">
+        <button className="ad-voltar" onClick={voltar}><IcVoltar /> Alunos</button>
+        <div className="ad-linha">
+          <div className="ad-id">
+            {aluno.foto
+              ? <img src={aluno.foto} className="ad-avatar" alt="" />
+              : <span className="ad-avatar ad-avatar-fb" aria-hidden="true">{(aluno.nome || '?').charAt(0).toUpperCase()}</span>}
+            <div className="ad-quem">
+              <h2>{aluno.nome}</h2>
+              <span className="muted">
+                {aluno.objetivo || 'Sem objetivo definido'}
+                {aluno.codigo && <> · Código <strong className="ad-codigo">{aluno.codigo}</strong></>}
+              </span>
+            </div>
+          </div>
+          <div className="ad-acoes">
+            <Link to={'/personal-treino/' + alunoId} className="btn btn-sm btn-auto">Editar treino</Link>
+            <button
+              className="btn btn-sec btn-sm btn-auto"
+              onClick={() => setVerComoAluno(true)}
+              title="Ver a tela de treino como o aluno vê"
+            >
+              <IcOlho /> Ver como o aluno
+            </button>
+            <button className="btn btn-perigo-sutil btn-sm btn-auto" onClick={deletarAluno}>
+              <IcLixeira /> Deletar
+            </button>
           </div>
         </div>
-        <div className="aluno-acoes">
-          <Link to={'/personal-treino/' + alunoId}><button className="btn btn-sm">Editar treino</button></Link>
-          <button className="btn btn-sec btn-sm" onClick={() => navigate('/personal')}>Voltar</button>
-        </div>
-      </div>
+      </header>
 
       <div className="tabs">
         <button className={'tab ' + (aba === 'perfil' ? 'ativa' : '')} onClick={() => setAba('perfil')}>Perfil</button>
@@ -293,10 +306,12 @@ export default function AlunoDetalhe({ user }) {
           </div>
           <div className="card">
             <h2>Dados do aluno</h2>
-            <p><strong>E-mail:</strong> {aluno.email}</p>
-            <p><strong>Telefone:</strong> {aluno.telefone || '-'}</p>
-            <p><strong>Código de acesso:</strong> {aluno.codigo}</p>
-            <p><strong>Objetivo:</strong> {aluno.objetivo || '-'}</p>
+            <dl className="ad-dados">
+              <div><dt>E-mail</dt><dd>{aluno.email || '—'}</dd></div>
+              <div><dt>Telefone</dt><dd>{aluno.telefone || '—'}</dd></div>
+              <div><dt>Código de acesso</dt><dd className="ad-codigo">{aluno.codigo || '—'}</dd></div>
+              <div><dt>Objetivo</dt><dd>{aluno.objetivo || '—'}</dd></div>
+            </dl>
           </div>
           <div className="card">
             <h2>Frequência (calendário)</h2>

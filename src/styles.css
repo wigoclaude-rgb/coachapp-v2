@@ -405,29 +405,19 @@ h3 { font-size: var(--t-base); font-weight: 600; }
 /* ============================================================
    MÉTRICAS / STAT CARDS
    ============================================================ */
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
-.stat-card {
-  background: var(--superficie); border-radius: var(--raio-md);
-  border: 1px solid var(--borda); box-shadow: var(--sombra-xs);
-  padding: 16px; display: flex; flex-direction: column; gap: 10px;
-  transition: border-color var(--t), box-shadow var(--t);
+/* Faixa de números (redesign 2027): um painel só, células separadas por filete.
+   Mesma linguagem de .pi-numeros no Início — o número é a informação, sem o
+   ícone colorido em cada cartão. */
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 20px;
+  background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-lg); overflow: hidden;
 }
-.stat-card:hover { border-color: var(--borda-forte); box-shadow: var(--sombra-sm); }
-.stat-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.stat-icone {
-  width: 30px; height: 30px; border-radius: var(--raio-sm); flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--superficie-2); color: var(--texto-3);
-}
-.stat-icone svg { width: 16px; height: 16px; }
-.stat-icone.primaria { background: var(--primaria-suave); color: var(--primaria); }
-.stat-icone.verde { background: var(--sucesso-bg); color: var(--sucesso); }
-.stat-icone.azul { background: var(--info-bg); color: var(--info); }
-.stat-icone.amarelo { background: var(--aviso-bg); color: var(--aviso-txt); }
+.stat-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; border-left: 1px solid var(--borda); }
+.stat-card:first-child { border-left: none; }
 .stat-num {
-  font-family: 'Archivo'; font-weight: 700; font-size: var(--t-3xl);
-  line-height: 1; color: var(--texto); letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums; font-stretch: 82%;}
+  font-family: 'Archivo'; font-weight: 800; font-size: 38px; font-stretch: 78%;
+  line-height: 0.95; color: var(--texto); letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
+}
 .stat-num.menor { font-size: var(--t-2xl); }
 .stat-label { font-size: var(--t-sm); color: var(--texto-3); font-weight: 500; }
 
@@ -2160,7 +2150,8 @@ input, select, textarea, button, a { touch-action: manipulation; }
 }
 
 @media (max-width: 420px) {
-  .stats-grid, .metricas-aluno { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .metricas-aluno { grid-template-columns: 1fr 1fr; gap: 8px; }
   .stat-num { font-size: var(--t-2xl); }
 }
 
@@ -4007,3 +3998,47 @@ button.sp-dose-txt:disabled { cursor: default; }
   .tr-principal { max-width: 760px; }
   .tr-principal .section-title { margin-top: 0; }
 }
+
+/* ===========================================================================
+   FICHA DO ALUNO (redesign 2027)
+   =========================================================================== */
+.ad-topo { margin-bottom: 18px; }
+.ad-voltar {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 2px;
+  border: none; background: transparent; font: inherit; font-size: var(--t-md); font-weight: 500;
+  color: var(--texto-3); cursor: pointer; margin-bottom: 10px;
+}
+.ad-voltar:hover { color: var(--texto); }
+.ad-voltar svg { width: 16px; height: 16px; }
+.ad-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.ad-id { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.ad-avatar { width: 56px; height: 56px; border-radius: var(--raio-full); object-fit: cover; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+.ad-avatar-fb { background: var(--couro); color: var(--ferro); font-family: 'Archivo'; font-stretch: 82%; font-weight: 800; font-size: 24px; }
+.ad-quem { min-width: 0; }
+.ad-quem h2 { font-size: 28px; font-weight: 800; font-stretch: 82%; line-height: 1.05; margin: 0 0 3px; }
+.ad-codigo { color: var(--texto); font-weight: 600; letter-spacing: 0.04em; }
+.ad-acoes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ad-acoes a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+/* Calendário: célula no tamanho de um dia, não de um ladrilho. Sem o teto, a
+   grade de 7 colunas esticava até 1.100 px e cada dia virava um quadrado de 110. */
+.heat-grid { max-width: 460px; }
+@media (max-width: 719px) {
+  .ad-quem h2 { font-size: 24px; }
+  .ad-acoes { width: 100%; }
+  .ad-acoes > * { flex: 1 1 auto; }
+}
+.ad-acoes .btn { margin-top: 0; }
+
+@media (max-width: 900px) {
+  .stat-card:nth-child(3) { border-left: none; }
+  .stat-card:nth-child(n+3) { border-top: 1px solid var(--borda); }
+}
+/* Abas que não cabem rolam de lado em vez de quebrar em três linhas. */
+@media (max-width: 719px) {
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -16px; margin-right: -16px; padding: 0 16px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { white-space: nowrap; flex-shrink: 0; }
+}
+.ad-dados { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 24px; margin: 14px 0 0; }
+.ad-dados dt { font-size: var(--t-sm); color: var(--texto-3); }
+.ad-dados dd { margin: 2px 0 0; font-size: var(--t-base); word-break: break-word; }
